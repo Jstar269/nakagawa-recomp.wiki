@@ -13,7 +13,7 @@ The public tree separates offline translation, native runtime behavior, referenc
 | [interface/](https://github.com/Jstar269/nakagawa-recomp/tree/main/interface) | Optional Next.js dashboard/prototype. | Separate from the native HST build. |
 | [docs/](https://github.com/Jstar269/nakagawa-recomp/tree/main/docs) | Maintained setup, architecture, debugging, verification, governance, and provenance records. | Prefer maintained guides over dated investigations. |
 | [Makefile](https://github.com/Jstar269/nakagawa-recomp/blob/main/Makefile) and [hst_manager.ps1](https://github.com/Jstar269/nakagawa-recomp/blob/main/hst_manager.ps1) | Build and run orchestration. | Keep the two-phase generated-code build model intact. |
-| [build/](https://github.com/Jstar269/nakagawa-recomp/tree/main/build) | Generated local output. | Ignored; never edit or publish. |
+| build/ | Generated local output created by local builds; it is Git-ignored. | Never edit or publish generated output. |
 
 ## Where to start a change
 
