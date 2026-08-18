@@ -1,35 +1,36 @@
-**Nakagawa Recomp**
+### Nakagawa Recomp
 
-- [Home](Home)
-- [Current Status](Current-Status)
-- [Getting Started](Getting-Started)
-- [Build and Run](Build-and-Run)
-- [Repository Tour](Repository-Tour)
+- 🏠 [Home](Home)
+- 📊 [Current Status](Current-Status)
+- 🚀 [Getting Started](Getting-Started)
+- ▶️ [Build and Run](Build-and-Run)
+- 🧭 [Repository Tour](Repository-Tour)
 
-**Architecture**
+### Architecture
 
-- [Architecture](Architecture)
-- [Static Recompiler](Static-Recompiler)
-- [Runtime and HLE](Runtime-and-HLE)
-- [Graphics and Display](Graphics-and-Display)
-- [Audio and Media](Audio-and-Media)
+- 🏗️ [Architecture](Architecture)
+- 🔁 [Static Recompiler](Static-Recompiler)
+- 🧩 [Runtime and HLE](Runtime-and-HLE)
+- 🖼️ [Graphics and Display](Graphics-and-Display)
+- 🔊 [Audio and Media](Audio-and-Media)
 
-**Development**
+### Development
 
-- [Verification and Testing](Verification-and-Testing)
-- [Debugging](Debugging)
-- [Hardware Research](Hardware-Research)
-- [Development Workflow](Development-Workflow)
+- 🧪 [Verification and Testing](Verification-and-Testing)
+- 🩺 [Debugging](Debugging)
+- 🎮 [Hardware Research](Hardware-Research)
+- 🔧 [Development Workflow](Development-Workflow)
 
-**Project**
+### Project
 
-- [Contributing](Contributing)
-- [Publication and Provenance](Publication-and-Provenance)
-- [Research and Documentation](Research-and-Documentation)
-- [FAQ](FAQ)
+- 🤝 [Contributing](Contributing)
+- 🔐 [Publication and Provenance](Publication-and-Provenance)
+- 📚 [Research and Documentation](Research-and-Documentation)
+- ❓ [FAQ](FAQ)
 
-**Research**
+### Research site
 
-- [PSP Research Site](https://recomp.jaycast.net/)
-- [Knowledge Base](https://recomp.jaycast.net/research/)
-- [Hardware Replication](https://recomp.jaycast.net/hardware-replication/)
+- 🌐 [Research Home](https://recomp.jaycast.net/)
+- 🗂️ [Knowledge Base](https://recomp.jaycast.net/research/)
+- 📐 [Evidence Standard](https://recomp.jaycast.net/evidence-standard/)
+- 🔬 [Hardware Replication](https://recomp.jaycast.net/hardware-replication/)

@@ -1,33 +1,39 @@
 # Audio and Media
 
-Audio and video are layered compatibility problems. A decoder producing samples is not the same thing as a PSP API, timing, buffering, or device contract being correct.
+Audio and video are layered compatibility problems. A decoder producing samples does not establish that PSP API, scheduling, buffering, and host-device contracts are all correct.
+
+## Audio path
+
+```mermaid
+flowchart LR
+    A["Guest API<br/>returns + ownership"] --> B["Stream state<br/>logical + ring offsets"]
+    B --> C["Decode / SAS<br/>frames + mixing"]
+    C --> D["Scheduler<br/>timing + wakeups"]
+    D --> E["Host queue<br/>SDL3 device output"]
+```
+
+| Layer | Questions to preserve |
+| --- | --- |
+| **Guest API** | Return values, error paths, buffer ownership, and observable state. |
+| **Stream state** | Logical position versus physical ring-buffer location. |
+| **Codec/mixer** | Priming, frame boundaries, SAS behavior, and sample format. |
+| **Timing** | Delay, release, preemption, callback, and queue deadlines. |
+| **Host device** | Output routing, queued audio, and device state. |
 
 ## Code map
 
-- src/rt/audio.c maps PSP audio services to SDL3 host audio.
-- src/rt/atrac3p/ and src/rt/atrac3p_bridge.c contain the ATRAC3+ decoder and the HLE bridge used by the decode path.
-- src/rt/mpeg.c covers MPEG/SAS/ATRAC-adjacent behavior maintained by the runtime.
-- src/rt/h264_mf.c and src/rt/h264_null.c separate the Windows Media Foundation path from the host-neutral/test path.
-- src/rt/savedata.c and filesystem code remain separate from media decoding even when a title loads media through guest I/O.
+| Path | Role |
+| --- | --- |
+| `src/rt/audio.c` | PSP audio services mapped to SDL3 host audio. |
+| `src/rt/atrac3p/` and `src/rt/atrac3p_bridge.c` | ATRAC3+ decoder and HLE bridge. |
+| `src/rt/mpeg.c` | MPEG/SAS/ATRAC-adjacent runtime behavior. |
+| `src/rt/h264_mf.c` and `src/rt/h264_null.c` | Windows Media Foundation path and host-neutral/test alternative. |
 
-The source-owned selftests and the current [project status](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md#project-status) are more precise than a generic “audio works” claim. The fuller runtime has SAS/mixing, ATRAC3+, and audio-output paths, but sustained smooth HST audio is not accepted; rough/stuttering audio remains open in [issue #67](https://github.com/Jstar269/nakagawa-recomp/issues/67).
+> [!WARNING]
+> Sustained smooth HST audio is **not accepted**. SAS/mixing, ATRAC3+, and output paths exist in the fuller runtime profile, but rough/stuttering audio remains open in [issue #67](https://github.com/Jstar269/nakagawa-recomp/issues/67).
 
-## Correctness layers
+A codec fixture can validate a decoder. Production dispatch or a qualified title route is still needed to establish PSP-visible API behavior. Proprietary streams and derived bytes remain local.
 
-When a stream fails, separate:
+**Research:** [PSP audio and media architecture](https://recomp.jaycast.net/research/psp-audio-and-media-architecture/) · [ATRAC streaming and ring buffers](https://recomp.jaycast.net/research/atrac-streaming-state-logical-stream-position-ring-buffers-and-decode-contracts/) · [Nakagawa case study](https://recomp.jaycast.net/nakagawa-recomp-case-study/)
 
-1. guest API return values, buffer ownership, and error paths;
-2. logical stream position versus physical ring-buffer location;
-3. decoder priming, frame boundaries, and sample format;
-4. scheduler/timing and callback behavior;
-5. host output routing and device state.
-
-A codec fixture may validate the decoder, while a production dispatch or title route is needed to establish PSP-visible API behavior. Keep proprietary streams and derived bytes local.
-
-## Research links
-
-- [PSP audio and media architecture](https://recomp.jaycast.net/research/psp-audio-and-media-architecture/)
-- [ATRAC streaming state and ring buffers](https://recomp.jaycast.net/research/atrac-streaming-state-logical-stream-position-ring-buffers-and-decode-contracts/)
-- [Nakagawa case study](https://recomp.jaycast.net/nakagawa-recomp-case-study/)
-
-Next: [Verification and Testing](Verification-and-Testing) → [Debugging](Debugging).
+**Next:** [Verification and Testing](Verification-and-Testing) → [Debugging](Debugging)

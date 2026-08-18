@@ -1,41 +1,58 @@
 # Nakagawa Recomp Wiki
 
-Nakagawa Recomp is an experimental static recompiler and native compatibility runtime for PSP software. It is currently validated most deeply against the USA PSP release of *Hot Shots Tennis: Get a Grip* (`UCUS-98701`). It translates a user-supplied decrypted PSP ELF/PRX into C, links the generated translation with a native runtime, and develops/validates the host path on Windows today. The architecture is intended to grow toward broader PSP titles and portable Linux/macOS host backends; it is not general PSP compatibility software yet.
+> [!IMPORTANT]
+> Nakagawa Recomp is an experimental PSP static recompiler and native compatibility runtime—not a game download, firmware bundle, or general-purpose PSP emulator.
 
-This Wiki is the project manual: practical guidance for using and extending the public repository. The repository is not a game download, a firmware bundle, or a general-purpose PSP emulator. It does not distribute the retail game, decrypted game modules, private keys, proprietary assets, generated retail-title C, or private oracle captures.
+| [🚀 **Getting Started**](Getting-Started) | [📊 **Current Status**](Current-Status) | [🏗️ **Architecture**](Architecture) |
+| --- | --- | --- |
+| Prepare the supported Windows toolchain and lawful local inputs. | See what is working, partial, open, and planned. | Follow the executable-to-native-runtime pipeline. |
+| [🧭 **Repository Tour**](Repository-Tour) | [🧪 **Verification**](Verification-and-Testing) | [🛠️ **Contributing**](Contributing) |
+| Find the recompiler, runtime, fixtures, and maintained docs. | Understand what each evidence tier can—and cannot—prove. | Make a focused, reviewable, public-safe change. |
 
-## Start here
+## At a glance
 
-- [Getting Started](Getting-Started) — prerequisites, lawful local inputs, and the first build.
-- [Current Status](Current-Status) — working, partial, open, and planned capabilities.
-- [Build and Run](Build-and-Run) — supported manager and Make workflows.
-- [Repository Tour](Repository-Tour) — where tools, runtime, tests, and documentation live.
-- [Architecture](Architecture) — the implemented translation and runtime pipeline.
-- [Verification and Testing](Verification-and-Testing) — evidence tiers and public checks.
-- [Debugging](Debugging) — bounded diagnosis for guest, runtime, renderer, and media problems.
-- [Contributing](Contributing) — focused changes, provenance, testing, and review.
+| Project dimension | Current public truth |
+| --- | --- |
+| **Deepest title validation** | *Hot Shots Tennis: Get a Grip*, USA (`UCUS-98701`) |
+| **Current first-class host** | Windows 11 x64 |
+| **Future native targets** | Linux and macOS; not supported end-to-end today |
+| **Compatibility scope** | Title-focused research; general PSP compatibility is not claimed |
+| **Guest framebuffer** | 480x272 |
+| **Current host presentation** | Resizable 960x544 start; a selectable native 480x272/1x mode is not implemented |
+| **Public release state** | Fresh-machine, public-source, user-supplied-input acceptance is not yet complete |
 
-## What this project is
+The public source contains the recompiler tooling, native runtime, synthetic fixtures, reference-interpreter support, and audit/verification infrastructure. Users provide their own lawful title inputs locally. Retail game binaries, decrypted modules, keys, proprietary assets, generated retail-title C, saves, and private oracle material are not distributed.
 
-Nakagawa is a title-focused compatibility and research project. The public source contains the recompiler tooling, native runtime, synthetic fixtures, reference-interpreter support, and audit/verification infrastructure. It is actively developed and should not be read as an end-user release or as proof that arbitrary PSP games are supported.
+## Current signal
 
-## Research
+| State | Area | Summary |
+| --- | --- | --- |
+| ✅ **Working** | Translation pipeline | ELF/PRX representation, analysis, code generation, native compilation, and substantial runtime/HLE infrastructure are public. |
+| 🟡 **Private acceptance** | HST route | A state-qualified private route has reached gameplay and completed matches; this is not public release or hardware proof. |
+| 🔴 **Open** | Audio | Rough/stuttering audio remains [open in #67](https://github.com/Jstar269/nakagawa-recomp/issues/67). |
+| 🔴 **Open** | Graphics | Transient menu corruption remains reproducible in [#69](https://github.com/Jstar269/nakagawa-recomp/issues/69); its root cause is not established. Portrait/profile images remain absent. |
+| 🔴 **Open** | Timing | Pacing has improved, but timing/coalescing acceptance remains [open in #70](https://github.com/Jstar269/nakagawa-recomp/issues/70). |
+| 🧭 **Planned** | Release target | Native 480x272 presentation, broader host support, and the full public fresh-machine workflow remain acceptance work. |
 
-General PSP architecture, static-recompilation theory, hardware findings, experiment records, and evidence methodology belong on the [PSP Recompilation & Binary Translation Research site](https://recomp.jaycast.net/).
+Read the complete [Current Status](Current-Status) page before interpreting a build or run result.
 
-Useful starting points:
+## Explore the manual
 
-- [Start Here](https://recomp.jaycast.net/start-here/)
-- [Static Recompilation Architecture](https://recomp.jaycast.net/static-recompilation-architecture/)
-- [Evidence Standard](https://recomp.jaycast.net/evidence-standard/)
-- [Knowledge Base](https://recomp.jaycast.net/research/)
-- [Hardware Replication](https://recomp.jaycast.net/hardware-replication/)
-- [Nakagawa Recomp Case Study](https://recomp.jaycast.net/nakagawa-recomp-case-study/)
+| Recompiler | Runtime | Host presentation |
+| --- | --- | --- |
+| [Static Recompiler](Static-Recompiler)<br>Loading, analysis, control flow, generated C, and fallback handling. | [Runtime and HLE](Runtime-and-HLE)<br>Guest state, memory, imports, scheduling, filesystem, and input. | [Graphics and Display](Graphics-and-Display)<br>Framebuffer, GE, Vulkan, scaling, and visual evidence. |
+| **Media and timing** | **Research and evidence** | **Project governance** |
+| [Audio and Media](Audio-and-Media)<br>SAS, ATRAC, output, buffering, and open acceptance. | [Hardware Research](Hardware-Research)<br>Physical PSP evidence, replication, and safe reporting. | [Publication and Provenance](Publication-and-Provenance)<br>Public/private boundaries, licensing, and audit posture. |
 
-Use GitHub Issues and pull requests for concrete engineering work, and GitHub Discussions for questions, replication reports, and experiment proposals.
+## Research companion
 
-## Project status
+The [PSP Recompilation & Binary Translation Research site](https://recomp.jaycast.net/) is the visual research companion to this project manual.
 
-Status is intentionally bounded. Start with [Current Status](Current-Status), then read the current [README](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md), [Issues](https://github.com/Jstar269/nakagawa-recomp/issues), and [pull requests](https://github.com/Jstar269/nakagawa-recomp/pulls) for implementation and work-tracking state. The state-qualified private HST route has reached gameplay, but rough/stuttering audio (#67), transient menu corruption (#69), timing/pacing (#70), absent portraits, native 480x272/1x host presentation, and public fresh-machine acceptance remain open or planned. Historical measurements and screenshots are not guarantees for later revisions.
+| Learn | Measure | Verify |
+| --- | --- | --- |
+| [Start Here](https://recomp.jaycast.net/start-here/)<br>[Static Recompilation Architecture](https://recomp.jaycast.net/static-recompilation-architecture/) | [Hardware Replication](https://recomp.jaycast.net/hardware-replication/)<br>[Hardware Findings Registry](https://recomp.jaycast.net/research/hardware-findings-registry/) | [Evidence Standard](https://recomp.jaycast.net/evidence-standard/)<br>[Nakagawa Case Study](https://recomp.jaycast.net/nakagawa-recomp-case-study/) |
 
-Next: [Getting Started](Getting-Started) → [Build and Run](Build-and-Run) → [Architecture](Architecture).
+> [!NOTE]
+> The current implementation reference for this review is [`4eda0c4`](https://github.com/Jstar269/nakagawa-recomp/commit/4eda0c4f97ba0f74b7d0668411185624076d17be). Source, tests, the Makefile, current issues, and merged pull requests override older prose.
+
+**Suggested route:** [Getting Started](Getting-Started) → [Build and Run](Build-and-Run) → [Architecture](Architecture)
