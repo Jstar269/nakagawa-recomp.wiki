@@ -16,6 +16,10 @@ Run these from PowerShell 7.6+:
 
 BuildFull is the complete pipeline plus compile. BuildFast is for valid runtime-focused incremental changes. Test runs the manager's narrower configured selftest route. Run launches the GUI/runtime route. Verify is the non-interactive aggregate and may report external-oracle portions as blocked when their private inputs are absent.
 
+The HST profile defaults to runtime `-O2` and generated translation `-O1`; generic or unqualified
+titles remain at conservative `-O0/-O0`. Explicit `RUNTIME_OPT` and `RECOMP_OPT` overrides remain
+supported. These title-profile defaults do not make another title a supported one.
+
 For performance work, the manager provides profiles such as -Profile Performance and -Profile Benchmark; add -GuestProfile when guest-PC hotspot summaries are needed. The diagnostic profiles clear stale presence-based switches before launching.
 
 ## Direct Make
@@ -32,6 +36,11 @@ Direct Make callers must provide VULKAN_SDK (export it or pass it as a Make vari
 The pipeline writes generated C and local executable/build artifacts under the ignored build output. Chunk count is dynamic and controlled by FUNCS_PER_CHUNK; there is no fixed HST chunk count. Change tools/codegen.py, analysis/import tooling, or runtime source, then regenerate. Never hand-edit a generated translation unit.
 
 Content-addressed manifests, shader freshness checks, and dependency metadata protect common stale-build cases. After broad build-system changes, use a known-complete rebuild.
+
+The guest framebuffer is 480x272. The current SDL path starts a resizable 960x544 host window;
+that is 2x-style presentation, not native PSP window sizing. Internal render scale, host window
+size, and final filtering are separate. A selectable native 480x272/1x host mode is not implemented
+yet; see [Current Status](Current-Status).
 
 ## Troubleshooting
 

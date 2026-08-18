@@ -4,13 +4,16 @@ Nakagawa Recomp is a source project for developers who want to study or extend a
 
 ## Supported development baseline
 
-The documented core build is Windows-oriented:
+The documented and validated core build is Windows-first:
 
 - Windows 11 x64.
 - PowerShell 7.6 or newer (pwsh); Windows PowerShell 5.1 is not supported.
 - CPython 3.14.x.
 - MSYS2 UCRT64 GCC/G++, GNU Make, SDL3, and the Vulkan loader.
 - A current Vulkan SDK and Vulkan-capable GPU for the default renderer.
+
+Linux and macOS are long-term native-host goals. The repository's POSIX/host-neutral compile paths
+are portability seams and test surfaces, not supported end-to-end Linux/macOS builds.
 
 Run the repository doctor before debugging a build:
 
@@ -31,6 +34,10 @@ Do not paste local paths, hashes, traces, screenshots containing restricted mate
 3. Prepare only your own local inputs according to [SETUP.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md).
 4. Use the HST manager's BuildFull action; it regenerates analysis/codegen output before compiling.
 5. Continue with [Build and Run](Build-and-Run), then read [Architecture](Architecture).
+
+Before treating a run as a result, read [Current Status](Current-Status). The public source does
+not yet provide a fresh-machine, release-accepted path from a public checkout plus user-owned
+inputs to complete title acceptance.
 
 Generated translation units and executable output are local build products. Their count and names can change with the discovered function inventory; never edit generated C by hand.
 

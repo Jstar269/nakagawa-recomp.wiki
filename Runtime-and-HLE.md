@@ -16,6 +16,13 @@ The native runtime is the host-side compatibility layer around generated guest c
 
 The separate [reference interpreter](https://github.com/Jstar269/nakagawa-recomp/tree/main/src/ref) supports differential and local-consistency work; it is not a second runtime backend for ordinary builds.
 
+The default paced profile now uses one rational scheduler-owned 60000/1001 VBLANK source, with
+separate turbo behavior and improved deadline/wait promotion. This is a source-level timing
+improvement, not complete PSP timing acceptance; delivery/coalescing under load remains open in
+[issue #70](https://github.com/Jstar269/nakagawa-recomp/issues/70). Audio decode, SAS/mixing, and
+output layers are likewise implemented separately from sustained smooth-title acceptance; see
+[issue #67](https://github.com/Jstar269/nakagawa-recomp/issues/67).
+
 ## Correctness rules
 
 - Treat CpuState as a shared ABI. Coordinate generated-code and runtime changes.

@@ -11,6 +11,20 @@ Graphics debugging is easier when display state, guest memory, GE semantics, and
 
 SR_GPU_GE=1 selects the Vulkan GE path; SR_GPU_GE=0 selects the software comparison path. In-repository agreement between these paths can localize a bug, but neither path is an external PSP oracle.
 
+## Presentation geometry and filtering
+
+The PSP guest framebuffer is 480x272. The current SDL3/Vulkan path starts a resizable host window
+at 960x544; this is a 2x-style host presentation, not native PSP window sizing. An internal GE
+render target, the host window, and the final presentation viewport are separate dimensions. A
+selectable native 480x272/1x host mode is not implemented yet.
+
+The merged renderer policy in [PR #71](https://github.com/Jstar269/nakagawa-recomp/pull/71) selects
+NEAREST only for exact positive integer, uniform source-to-viewport scaling in both dimensions.
+Fractional, non-integer, non-uniform, or invalid extents use LINEAR. This addresses integer-scale
+presentation blur; it does not claim that all graphics are correct. The transient main-menu
+corruption remains open in [#69](https://github.com/Jstar269/nakagawa-recomp/issues/69), and
+mid-game portrait/profile images remain absent.
+
 ## Coherency questions
 
 When a frame is wrong, ask in this order:

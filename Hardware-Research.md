@@ -19,6 +19,11 @@ The hardware oracle is not “the game ran.” A useful record qualifies the sou
 
 A PPSSPP run or software-vs-Vulkan comparison can validate a probe and comparator chain, but it is not a PSP hardware acceptance result.
 
+The current planned physical test device is a Japanese-region PSP-3000 configured and presenting as
+U.S., with firmware 6.61-ARK. Historical records may retain their recorded PSP-3001 identity; do
+not rewrite those records. A transport-qualified connection is still distinct from a semantic
+measurement result.
+
 ## Canonical research links
 
 - [Hardware Replication](https://recomp.jaycast.net/hardware-replication/)
@@ -30,4 +35,4 @@ A PPSSPP run or software-vs-Vulkan comparison can validate a probe and comparato
 - [Contradictions Registry](https://recomp.jaycast.net/research/contradictions-registry/)
 - [Evidence Standard](https://recomp.jaycast.net/evidence-standard/)
 
-The repository-side protocol is maintained in [docs/PSP_HARDWARE_ORACLE.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PSP_HARDWARE_ORACLE.md).
+The repository-side protocol is maintained in [docs/HARDWARE_ORACLE.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/HARDWARE_ORACLE.md).

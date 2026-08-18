@@ -1,6 +1,7 @@
 **Nakagawa Recomp**
 
 - [Home](Home)
+- [Current Status](Current-Status)
 - [Getting Started](Getting-Started)
 - [Build and Run](Build-and-Run)
 - [Repository Tour](Repository-Tour)

@@ -12,6 +12,18 @@ No. The public repository and Wiki exclude the game, firmware modules, decrypted
 
 Not as a current promise. The implementation and build orchestration are focused on the HST target; [PORTING.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PORTING.md) describes the current limits of generality.
 
+## Is 480x272 the current host window?
+
+480x272 is the PSP guest framebuffer size. The current SDL path starts a resizable 960x544 host
+window, which is 2x-style presentation rather than native PSP window sizing. A user-selectable
+480x272/1x host mode is not implemented yet; internal render scale, host-window size, and final
+filtering are separate concepts.
+
+## Which host platforms are supported?
+
+Windows 11 x64 is the first-class development and validation host. Linux and macOS are long-term
+portability goals, not current end-to-end support claims.
+
 ## Why generate C?
 
 Generated C is a reviewable, portable boundary between PSP instruction translation and the native compiler/runtime. It also makes generated-source freshness and ABI agreement explicit. It is not a claim that C is the PSP's native execution model.

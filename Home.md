@@ -1,12 +1,13 @@
 # Nakagawa Recomp Wiki
 
-Nakagawa Recomp is an experimental static recompiler and native compatibility runtime for the PSP release of *Hot Shots Tennis: Get a Grip*. It translates a user-supplied decrypted PSP ELF/PRX into C, links the generated translation with a native runtime, and runs the result as a Windows host executable.
+Nakagawa Recomp is an experimental static recompiler and native compatibility runtime for PSP software. It is currently validated most deeply against the USA PSP release of *Hot Shots Tennis: Get a Grip* (`UCUS-98701`). It translates a user-supplied decrypted PSP ELF/PRX into C, links the generated translation with a native runtime, and develops/validates the host path on Windows today. The architecture is intended to grow toward broader PSP titles and portable Linux/macOS host backends; it is not general PSP compatibility software yet.
 
 This Wiki is the project manual: practical guidance for using and extending the public repository. The repository is not a game download, a firmware bundle, or a general-purpose PSP emulator. It does not distribute the retail game, decrypted game modules, private keys, proprietary assets, generated retail-title C, or private oracle captures.
 
 ## Start here
 
 - [Getting Started](Getting-Started) — prerequisites, lawful local inputs, and the first build.
+- [Current Status](Current-Status) — working, partial, open, and planned capabilities.
 - [Build and Run](Build-and-Run) — supported manager and Make workflows.
 - [Repository Tour](Repository-Tour) — where tools, runtime, tests, and documentation live.
 - [Architecture](Architecture) — the implemented translation and runtime pipeline.
@@ -35,6 +36,6 @@ Use GitHub Issues and pull requests for concrete engineering work, and GitHub Di
 
 ## Project status
 
-Status is intentionally bounded. Read the current [README](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md), [Issues](https://github.com/Jstar269/nakagawa-recomp/issues), and [pull requests](https://github.com/Jstar269/nakagawa-recomp/pulls) for current implementation and work-tracking state. Historical measurements and screenshots are not guarantees for later revisions.
+Status is intentionally bounded. Start with [Current Status](Current-Status), then read the current [README](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md), [Issues](https://github.com/Jstar269/nakagawa-recomp/issues), and [pull requests](https://github.com/Jstar269/nakagawa-recomp/pulls) for implementation and work-tracking state. The state-qualified private HST route has reached gameplay, but rough/stuttering audio (#67), transient menu corruption (#69), timing/pacing (#70), absent portraits, native 480x272/1x host presentation, and public fresh-machine acceptance remain open or planned. Historical measurements and screenshots are not guarantees for later revisions.
 
 Next: [Getting Started](Getting-Started) → [Build and Run](Build-and-Run) → [Architecture](Architecture).
