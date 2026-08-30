@@ -9,6 +9,7 @@ Nakagawa's documentation is intentionally split across project, engineering, and
 | Track a concrete defect or acceptance criterion | [GitHub Issues](https://github.com/Jstar269/nakagawa-recomp/issues) |
 | Review an implementation change | [Pull requests](https://github.com/Jstar269/nakagawa-recomp/pulls) |
 | Ask a question or propose a replication/experiment | [GitHub Discussions](https://github.com/Jstar269/nakagawa-recomp/discussions) |
+| PSP thread creation and start semantics | [PSP Threading Semantics](PSP-Threading-Semantics), with the general [ThreadMan and Scheduler Model](https://recomp.jaycast.net/research/threadman-and-scheduler-model-for-runtime-authors/) |
 | General PSP reference and static-recompilation theory | [Research Knowledge Base](https://recomp.jaycast.net/research/) |
 | Evidence vocabulary and claim discipline | [Evidence Standard](https://recomp.jaycast.net/evidence-standard/) |
 | Hardware finding | [Hardware Findings Registry](https://recomp.jaycast.net/research/hardware-findings-registry/) |
