@@ -4,6 +4,7 @@
 - 📊 [Current Status](Current-Status)
 - 🚀 [Getting Started](Getting-Started)
 - ▶️ [Build and Run](Build-and-Run)
+- 🎮 [Native Player](Native-Player)
 - 🧭 [Repository Tour](Repository-Tour)
 
 ### Architecture
@@ -19,6 +20,7 @@
 - 🧪 [Verification and Testing](Verification-and-Testing)
 - 🩺 [Debugging](Debugging)
 - 🎮 [Hardware Research](Hardware-Research)
+- 🧵 [PSP Threading Semantics](PSP-Threading-Semantics)
 - 🔧 [Development Workflow](Development-Workflow)
 
 ### Project

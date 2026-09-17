@@ -1,7 +1,9 @@
 # Getting Started
 
+> Maintained docs in the repository are authoritative; this page is a summary. Last reviewed 2026-09-16.
+
 > [!IMPORTANT]
-> The currently documented end-to-end development baseline is **Windows 11 x64**. Linux and macOS are future native targets, not supported end-to-end workflows today.
+> The documented development baseline is **Windows 11 x64**. Linux and macOS are future native targets, not supported end-to-end workflows today ([`docs/PLATFORM_PORTABILITY.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PLATFORM_PORTABILITY.md)).
 
 Nakagawa Recomp is a developer-facing PSP static-recompilation project. Its deepest validation target is *Hot Shots Tennis: Get a Grip*, USA (`UCUS-98701`); the public repository is not an arbitrary-game launcher.
 
@@ -11,52 +13,70 @@ Nakagawa Recomp is a developer-facing PSP static-recompilation project. Its deep
 | --- | --- |
 | **Host OS** | Windows 11 x64 |
 | **Shell** | PowerShell 7.6+ (`pwsh`); Windows PowerShell 5.1 is not supported |
-| **Python** | CPython 3.14.x |
+| **Python** | CPython 3.14.x on `PATH` |
 | **Compiler/build** | MSYS2 UCRT64 GCC/G++ and GNU Make |
-| **Window/runtime** | SDL3 |
-| **Graphics** | Current Vulkan SDK, Vulkan loader, and a Vulkan-capable GPU for the default renderer |
+| **Runtime libraries** | SDL3 (`mingw-w64-ucrt-x86_64-sdl3`) |
+| **Graphics** | Current Vulkan SDK, loader, and Vulkan-capable GPU |
 
-Run the repository doctor before debugging a build:
+Install the MSYS2 UCRT64 packages:
 
-```powershell
-python tools/hst_doctor.py --scope build
+```bash
+pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-make \
+    mingw-w64-ucrt-x86_64-sdl3 mingw-w64-ucrt-x86_64-vulkan-headers mingw-w64-ucrt-x86_64-vulkan-loader
 ```
 
-The [setup guide](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md) is authoritative for discovery rules and package names. The optional Next.js dashboard is a separate project and is not required for the native runtime.
+Run the repository doctor before building:
+
+```powershell
+.\nk.ps1 Doctor -Scope build
+```
+
+(`tools/nk_doctor.py` is canonical; `tools/hst_doctor.py` is a deprecated forwarding wrapper). The [setup guide](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md) is authoritative for detailed toolchain and runtime-DLL (`SDL3.dll`, `vulkan-1.dll`) setup.
 
 ## Quick path
 
 ```mermaid
 flowchart LR
-    A["1 · Clone public source"] --> B["2 · Install supported toolchain"]
-    B --> C["3 · Run hst_doctor.py"]
-    C --> D["4 · Prepare lawful local input"]
-    D --> E["5 · BuildFull"]
-    E --> F["6 · Verify and run"]
+    A["1 · Clone public source"] --> B["2 · Install toolchain"]
+    B --> C["3 · Run nk.ps1 Doctor"]
+    C --> D["4 · Supply local inputs"]
+    D --> E["5 · nk_manager BuildFull"]
+    E --> F["6 · Run / Verify"]
 ```
 
-| Step | Guide | Result |
+| Step | Action | Notes |
 | --- | --- | --- |
-| **1–3 · Prepare** | Clone the [public repository](https://github.com/Jstar269/nakagawa-recomp), install the baseline above, and run the doctor. | Toolchain and dependency discovery are checked before compilation. |
-| **4 · Supply input** | Follow [`docs/SETUP.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md) using only your own lawful local files. | Private title input stays in Git-ignored storage. |
-| **5 · Build** | Run `.\hst_manager.ps1 -Action BuildFull` from PowerShell 7.6+. | Analysis and generated source are refreshed before native compilation. |
-| **6 · Interpret** | Continue with [Build and Run](Build-and-Run), then read [Current Status](Current-Status). | A build result is separated from title, hardware, and release acceptance. |
+| **1–3 · Prepare** | Clone the repository, install toolchain, and run `.\nk.ps1 Doctor`. | Verifies compiler, Python, SDL3, and Vulkan discovery. |
+| **4 · Supply inputs** | Populate `place_game_here/` with your own lawful local files. | Private inputs stay in Git-ignored storage. |
+| **5 · Build** | Run `.\nk_manager.ps1 -Action BuildFull -TitleManifest assets/titles/hst-ucus98701.json -GameName hst`. | Refreshes analysis and generated C before native compilation. |
+| **6 · Run** | Launch with `.\nk_manager.ps1 -Action Run -TitleManifest assets/titles/hst-ucus98701.json -GameName hst`. | Or compile the standalone player via `mingw32-make player`. |
 
-## Public/private boundary
+## Required local game files
 
-| Public source contains | You provide locally |
-| --- | --- |
-| Recompiler/runtime source, tests, synthetic fixtures, public reference data, and audit tooling. | A lawful decrypted flat PSP executable plus any decrypted modules and extracted data required by the route. |
+The repository intentionally excludes all game content. Private inputs reside in the Git-ignored `place_game_here/` directory:
+
+```text
+place_game_here/
+├── EBOOT.elf                    # decrypted flat build input
+├── ISO/<game>.iso
+└── EXTRACTED/
+    ├── decrypted/
+    │   ├── libfont.prx
+    │   ├── scePsmf_library.prx
+    │   └── scePsmfP_library.prx
+    └── PSP_GAME/
+        ├── SYSDIR/EBOOT.BIN     # PSP header/BSS metadata
+        └── USRDIR/xbdata_extracted/
+```
+
+- Extract the asset tree using the repository-owned extractor:
+  ```powershell
+  python tools/extract_xb.py place_game_here/EXTRACTED/PSP_GAME/USRDIR/xbdata --output place_game_here/EXTRACTED/PSP_GAME/USRDIR/xbdata_extracted -v
+  ```
+  `libxb` is no longer used; extraction is entirely handled by `tools/extract_xb.py`.
+- Decrypted PRX modules (`libfont.prx`, `scePsmf_library.prx`, `scePsmfP_library.prx`) can be dumped from your own legally obtained copy via PPSSPP Developer Tools (**Settings > Tools > Developer Tools > Dump PRX**).
 
 > [!CAUTION]
-> Do not put ISOs, PBP files, firmware modules, keys, proprietary assets, generated retail-title C, private captures, or local paths into issues, pull requests, Wiki pages, or public research reports. If publication status is uncertain, keep the material private.
+> Do not put ISOs, PBP files, firmware modules, keys, proprietary assets, generated retail C, saves, or private paths into issues, pull requests, or Wiki pages. If publication status is uncertain, keep the material private.
 
-Generated translation units and executables are local build products. Their names and chunk count can change with the discovered function inventory; never edit generated C by hand.
-
-## What success means
-
-A successful build means the documented pipeline completed for the selected local inputs and host toolchain. It does **not** prove PSP hardware equivalence, complete API coverage, general title support, or public fresh-machine release acceptance.
-
-Missing inputs, an invalid Vulkan SDK, unsupported encrypted modules, or an HLE gap should remain visible as a diagnostic failure—not be hidden behind fabricated success.
-
-**Next:** [Build and Run](Build-and-Run) → [Repository Tour](Repository-Tour)
+Continue with [Build and Run](Build-and-Run), [Native Player](Native-Player), and [Current Status](Current-Status).

@@ -1,76 +1,81 @@
 # Current Status
 
-> **Reviewed:** 2026-08-17 · **Public head:** [`4eda0c4`](https://github.com/Jstar269/nakagawa-recomp/commit/4eda0c4f97ba0f74b7d0668411185624076d17be) · **Scope:** merged public source plus explicitly labelled private-title evidence
+> Maintained docs in the repository are authoritative; this page is a summary. Last reviewed 2026-09-16.
 
 > [!IMPORTANT]
-> Nakagawa is currently validated most deeply against *Hot Shots Tennis: Get a Grip*, USA (`UCUS-98701`). It is not general PSP compatibility software and is not a release-accepted end-user package today.
+> Nakagawa Recomp is an experimental compatibility/research project and not an end-user release. The public-source boundary deliberately makes no claim about title playability, private runtime routes, or hardware acceptance. See [`docs/PUBLICATION_READINESS.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PUBLICATION_READINESS.md) for the evidence boundary and public GitHub Issues for curated engineering work.
+
+Reviewed against public head [`d924e73`](https://github.com/Jstar269/nakagawa-recomp/commit/d924e73b105dbb4c96089275fd11cab582e4e16f).
 
 ## Status dashboard
 
 | Capability | State | Current truth |
 | --- | :---: | --- |
-| Recompiler pipeline | ✅ **Working** | Public loading, analysis, code generation, native compilation, and source-owned verification paths exist. |
-| Boot, title, and menu route | ✅ **Working*** | Reached by the current state-qualified private HST route. `*`Private acceptance, not public fresh-machine proof. |
-| Match gameplay | 🟡 **Partial*** | Qualified private runs have completed matches; remaining graphics, audio, timing, and public-workflow defects prevent release acceptance. |
-| Graphics and presentation | 🟡 **Partial** | Substantial software/Vulkan support exists. Transient menu corruption and missing portraits remain open. |
-| Audio | 🔴 **Open** | SAS/mixing, ATRAC3+, and output paths exist, but sustained smooth title audio is not accepted ([#67](https://github.com/Jstar269/nakagawa-recomp/issues/67)). |
-| Timing and scheduler | 🔴 **Open** | Paced timing and wait handling have improved; delivery/coalescing and broader PSP timing acceptance remain unresolved ([#70](https://github.com/Jstar269/nakagawa-recomp/issues/70)). |
-| Save/load | 🟡 **Partial** | Runtime filesystem/savedata support exists; the complete public fresh-machine route is not release-accepted. |
-| Native 480x272 host mode | 🧭 **Planned** | The guest framebuffer is 480x272, but a true selectable 480x272/1x host presentation mode is not implemented. |
-| Linux and macOS hosts | 🧭 **Planned** | Portable seams exist; neither platform is supported end-to-end today. |
-| General PSP-title support | 🧭 **Planned** | The architecture is broader than HST, but general compatibility is not claimed. |
-| Public fresh-machine flow | 🔴 **Open** | Public source + user-owned lawful inputs → complete playable acceptance has not yet been achieved. |
+| Recompiler pipeline | ✅ **Working** | Public loading, analysis, code generation, native compilation, fail-closed interpreter floor, and verification gates exist. |
+| Native player UI | ✅ **Working** | Standalone SDL3 player (`build/nakagawa_player.exe`) connects bounded setup staging, asset census, library management, and gamepad navigation. |
+| Public-safe verification | ✅ **Working** | Source-owned synthetic gates compile and pass without proprietary game inputs: `production-smoke`, `production-smoke-gap`, `platform-ladder`, `cosim-selftest`, `hle-thread-selftest`. |
+| Graphics and presentation | 🟡 **Partial** | Software/Vulkan GE support exists. Transient menu model corruption remains open under [#69](https://github.com/Jstar269/nakagawa-recomp/issues/69); no public-scope reproduction exists. |
+| Audio and media | 🟡 **Partial** | ATRAC3+ decoder/bridge and SAS/mixing are implemented; public-safe builds link `audio_unavailable.c` pending review. [Issue #67](https://github.com/Jstar269/nakagawa-recomp/issues/67) is closed; see the live issue. |
+| Timing and scheduler | ✅ **Working** | Rational 60000/1001 VBLANK model and unified monotonic timeline in `sched.c`. [Issue #70](https://github.com/Jstar269/nakagawa-recomp/issues/70) is closed; see the live issue. |
+| Save and storage | 🟡 **Partial** | Runtime filesystem and savedata support exist; direct XB archive access and VFS tooling are documented in [`docs/ISSUE196_DIRECT_XB.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/ISSUE196_DIRECT_XB.md). |
+| Native 480x272 host mode | 🧭 **Planned** | Guest framebuffer is 480x272; current host window starts resizable at 960x544 (2x-style presentation). Selectable 1x presentation is planned. |
+| Linux and macOS hosts | 🧭 **Planned** | Host-neutral portable core objects compile; complete platform support remains future work ([`docs/PLATFORM_PORTABILITY.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PLATFORM_PORTABILITY.md)). |
+| Multi-title support | 🧭 **Planned** | Title manifest decoupling landed ([`docs/TITLE_MANAGER_DECOUPLING.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/TITLE_MANAGER_DECOUPLING.md)); multi-title generalization is governed by [`docs/PORTING.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PORTING.md). |
+| Fresh-machine productization | 🧭 **Planned** | Full automated disc preparation without manual PRX dumping or developer tooling is an active target architecture ([`docs/NATIVE_PLAYER_ARCHITECTURE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/NATIVE_PLAYER_ARCHITECTURE.md)). |
 
-## What is working
+## Live work areas and issues
 
-- The public source contains the ELF/PRX → image → analysis/CFG/ownership → generated C → native-runtime pipeline.
-- HLE, guest memory, scheduler/wait, graphics, audio/media, filesystem, and input layers have substantial implementation and source-owned tests. Unknown or unimplemented NIDs remain visible; a generic success return is not treated as implementation.
-- The state-qualified private route from [PR #66](https://github.com/Jstar269/nakagawa-recomp/pull/66) reached qualified HST gameplay and completed matches. This is private route evidence, not public release acceptance or PSP hardware proof.
-- [PR #71](https://github.com/Jstar269/nakagawa-recomp/pull/71) uses NEAREST only for exact positive integer, uniform source-to-viewport scaling; other extents use LINEAR.
-- The HST build profile from [PR #74](https://github.com/Jstar269/nakagawa-recomp/pull/74) defaults to runtime `-O2` and generated code `-O1`. Generic or unqualified titles remain `-O0/-O0`, with explicit overrides supported.
+Live GitHub Issues are the authority for active work. Only issues #166 and #69 are currently open:
 
-## Open acceptance items
+- **Purge force-pushed commits:** [issue #166](https://github.com/Jstar269/nakagawa-recomp/issues/166) is open. Unreachable commits after a history rewrite require GitHub-side garbage collection.
+- **Transient model corruption entering the main menu:** [issue #69](https://github.com/Jstar269/nakagawa-recomp/issues/69) is open. No public-scope reproduction exists; the public repository holds no private-title route evidence.
+- **Public-source safeguards:** Exact-tree, provenance, history, security, and export gates remain required for proposed changes and release candidates.
+- **Unified PSP clocks, waits, and interrupt delivery:** Active runtime development in `src/rt/sched.c`.
+- **Direct XB archive/VFS tooling:** Documented in [`docs/ISSUE196_DIRECT_XB.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/ISSUE196_DIRECT_XB.md); title inputs remain local-only.
+- **Title manifest / toolkit boundary:** Versioned manifest architecture in [`assets/titles/README.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/assets/titles/README.md) and [`docs/TITLE_CODEGEN_PLAN.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/TITLE_CODEGEN_PLAN.md).
+- **PGF/font and PGD/amctrl surfaces:** Excluded pending qualified provenance and distribution review.
 
-| Area | Evidence boundary and remaining work |
-| --- | --- |
-| 🔊 **Audio · #67** | Rough/stuttering audio remains [open](https://github.com/Jstar269/nakagawa-recomp/issues/67). Implemented SAS/mixing, ATRAC3+, and audio-output paths do not by themselves establish sustained smooth playback. Public-safe builds may select explicit unavailable backends for excluded components. |
-| ⏱️ **Timing · #70** | The default paced profile has a rational scheduler-owned 60000/1001 VBLANK source and improved deadline/wait handling from [PR #72](https://github.com/Jstar269/nakagawa-recomp/pull/72). Delivery/coalescing under host load remains [open](https://github.com/Jstar269/nakagawa-recomp/issues/70); timing is not fully PSP-correct. |
-| 🖼️ **Graphics · #69** | A transient main-menu model/render corruption remains reproducible and under investigation in [#69](https://github.com/Jstar269/nakagawa-recomp/issues/69). Its root cause is not publicly established. Mid-game portrait/profile images remain absent. |
-| 🧮 **VFPU/hardware · #40** | [PR #58](https://github.com/Jstar269/nakagawa-recomp/pull/58) covers a bounded host accumulation-shape/repaired-probe subset. [Issue #40](https://github.com/Jstar269/nakagawa-recomp/issues/40) remains open for broader hardware/topology and overlap questions. Emulator agreement is corroborative, not PSP silicon truth. |
-| 📦 **Public workflow** | A fresh-machine, public-source, user-supplied-input build/play workflow is not release-accepted. Public CI and local checks do not prove private gameplay or hardware acceptance. |
+## Records of past closures
 
-## Presentation and host platforms
+Past closures record what was established. Verify current state on the linked live issues:
 
-```mermaid
-flowchart LR
-    A["PSP guest framebuffer<br/>480x272"] --> B["Internal render target<br/>backend-dependent scale"]
-    B --> C["Host presentation<br/>resizable 960x544 start"]
-    C --> D["Final filtering<br/>integer-uniform: NEAREST<br/>otherwise: LINEAR"]
-```
+- PSP DMA copy semantics: [issue #23](https://github.com/Jstar269/nakagawa-recomp/issues/23) is closed; see the live issue.
+- Post-save prize-ceremony progression: [issue #63](https://github.com/Jstar269/nakagawa-recomp/issues/63) is closed; see the live issue.
+- Audio stuttering during qualified gameplay: [issue #67](https://github.com/Jstar269/nakagawa-recomp/issues/67) is closed; see the live issue.
+- Guest virtual/vblank rate drift: [issue #70](https://github.com/Jstar269/nakagawa-recomp/issues/70) is closed; see the live issue.
+- Title-#2 readiness debt: [issue #98](https://github.com/Jstar269/nakagawa-recomp/issues/98) is closed; see the live issue.
+- Build orchestrator decoupling: [issue #196](https://github.com/Jstar269/nakagawa-recomp/issues/196) is closed; see the live issue.
+- Trusted refresh path for public provenance ledger: [issue #132](https://github.com/Jstar269/nakagawa-recomp/issues/132) is closed; see the live issue.
+- Exotic VFPU NaN/Inf matrix and multiply bit patterns: [issue #40](https://github.com/Jstar269/nakagawa-recomp/issues/40) is closed; measured and settled on PSP-3000 (ARK-5) hardware for exact measured cells.
+- Acceptance-route determinism: [issue #64](https://github.com/Jstar269/nakagawa-recomp/issues/64) is closed; routes assert expected screens via `SR_PADSCRIPT`.
+- Executing valid executable AOT misses: [issue #116](https://github.com/Jstar269/nakagawa-recomp/issues/116) is closed; production fail-closed interpreter floor landed.
+- Proving full production pipeline with source-owned PSP guest: [issue #110](https://github.com/Jstar269/nakagawa-recomp/issues/110) is closed; deterministic synthetic fixtures verify the pipeline without proprietary inputs.
 
-Guest framebuffer size, internal render scale, host-window size, and presentation filtering are separate concepts. The current 960x544 start is 2x-style host presentation—not native PSP window sizing.
+## Execution-contract state
 
-| Host | Status |
-| --- | --- |
-| **Windows 11 x64** | Current first-class development and validation host. |
-| **Linux** | Future native target; not currently supported end-to-end. |
-| **macOS** | Future native target; not currently supported end-to-end. |
+The AOT/interpreter boundary contract is maintained exactly as:
 
-See the repository's [platform-portability plan](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PLATFORM_PORTABILITY.md).
+- The production interpreter is a **fail-closed AOT-gap correctness floor**. Only analyzer-owned executable spans carry executable authority.
+- Linked calls carry explicit `target` and `resume_pc` through `dispatch_call()`. CALL and TAIL crossings are distinct, and live `$ra` is not used as a resume descriptor.
+- Computed jump targets (`jr`/`jalr`) are latched at transfer before link writes and delay slot (#126).
+- Current evidence covers both CALL and TAIL crossings for the implemented interpreter instruction subset only (`src/rt/guest_interp.h`).
+- Unsupported forms fail closed. The interpreter is not an all-Allegrex interpreter.
+- Source-owned cosimulation compares AOT and interpreter traces, writes, memory, and architectural state over both tiers (`mingw32-make cosim-selftest`, `fixtures/cosim/README.md`).
 
-## Roadmap
+## LLE staged roadmap
 
-```mermaid
-flowchart LR
-    A["A · HST research recompiler"] --> B["B · Public HST toolchain"]
-    B --> C["C · General Nakagawa recompiler"]
-    C --> D["D · Reusable PSP runtime/core"]
-    D --> E["E · Decompiler and RE tooling"]
-```
+Nakagawa Recomp follows the **Authentic Guest Execution Doctrine** ([`docs/LLE_FIDELITY_ARCHITECTURE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/LLE_FIDELITY_ARCHITECTURE.md)):
 
-Later stages are direction, not completed capability. The practical acceptance target is a documented fresh-machine flow that builds from public source and user-owned input, launches a supported title, reaches menus and gameplay, presents correct UI/models/portraits, produces stable audio, offers native and scaled presentation choices, saves/loads, and exits cleanly.
+$$\text{CORRECTNESS / FIDELITY} > \text{ARCHITECTURAL CLEANLINESS} > \text{GENERALITY} > \text{SHORT-TERM EASE}$$
 
-> [!NOTE]
-> The public repository contains source, tests, synthetic fixtures, and audit/provenance tooling. Users supply lawful title inputs locally. No ISO, decrypted retail modules, generated retail-title C, keys, saves, proprietary assets, private captures, or private traces are distributed.
+Recompilation prioritizes genuine guest machine-code execution over host reimplementation:
 
-Continue with [Build and Run](Build-and-Run) or the concise [Nakagawa case study](https://recomp.jaycast.net/nakagawa-recomp-case-study/).
+1. **Primacy of Guest Execution:** All game code, dynamic PRX middleware (`libfont.prx`, `scePsmf_library.prx`), and math routines execute as compiled MIPS/Allegrex instructions.
+2. **Role of HLE:** Strictly restricted to platform OS/kernel abstractions and physical host boundaries (fibers, Vulkan command submission, SDL3 audio streaming, raw I/O). HLE is never an architectural goal or shortcut to bypass difficult guest modules.
+3. **Five-Tier HLE Budget:**
+   - **Tier 1 (`ORIGINAL_GUEST_EXECUTION`):** Target $\ge 90\%$ of all executed instructions.
+   - **Tier 2 (`LLE_RUNTIME`):** Low-level hardware virtualization services (register state, MIPS ABI compliance, dispatch latching).
+   - **Tier 3 (`GENERIC_HLE`):** Strictly generic OS/kernel host bridges.
+   - **Tier 4 (`TITLE_SPECIFIC_HLE`):** Special-cased hooks or memory writes; actively driven toward zero.
+   - **Tier 5 (`PATCH/WORKAROUND`):** Fake success stubs and bypasses; actively driven toward zero.
+4. **Staged Roadmap:** HLE $\longrightarrow$ Co-simulation $\longrightarrow$ LLE. The Phase 1 plan focuses on core execution invariants ([`docs/HLE_AND_WORKAROUND_INVENTORY.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/HLE_AND_WORKAROUND_INVENTORY.md)): zero-initializing BSS and segment extents, auditing `tools/codegen.py` for `$s0` register preservation, eliminating `INIT_WALKER_GUARD`, and revalidating historical walker bypass rationale before advancing to Phase 2 (clean-room ATRAC3+ decoder and system registry).

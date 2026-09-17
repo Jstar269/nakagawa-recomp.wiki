@@ -1,8 +1,10 @@
 # PSP Threading Semantics
 
-This page is the Nakagawa-specific public summary of PSP CreateThread and StartThread research. It is title-neutral and separates measured behavior, public declarations, open implementation comparators, Nakagawa source facts, and inference.
+> Maintained docs in the repository are authoritative; this page is a summary. Last reviewed 2026-09-16.
 
-**Status:** the CreateThread and StartThread hardware-oracle specifications below are planned and not run. Emulator agreement is useful comparator evidence, not silicon proof.
+This page is the Nakagawa-specific public summary of PSP CreateThread and StartThread research ([`docs/research/PSP_THREADING_SEMANTICS.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/research/PSP_THREADING_SEMANTICS.md)). It is title-neutral and separates measured behavior, public declarations, open implementation comparators, Nakagawa source facts, and inference.
+
+**Status:** The frozen CreateThread and StartThread hardware-oracle campaign itself remains `HARDWARE_NOT_RUN`, while reused lifecycle, callback, and ABI facts are separately measured. Emulator agreement is useful comparator evidence, not silicon proof.
 
 ## Evidence classes
 
@@ -49,10 +51,12 @@ PPSSPP and JPCSP additionally model KERNEL=0x00001000 and LOW_STACK=0x00400000. 
 
 The public option type is:
 
-    typedef struct {
-        SceSize size;
-        SceUID stackMpid;
-    } SceKernelThreadOptParam;
+```c
+typedef struct {
+    SceSize size;
+    SceUID stackMpid;
+} SceKernelThreadOptParam;
+```
 
 The public constants identify KERNEL=1 and USER=2 partitions. JPCSP treats stackMpid as a partition identifier for allocation. PPSSPP notices the field but gives it no allocation effect. The PSPSDK block-UID wording carries an explicit uncertainty marker, so a genuine block UID is retained only as a competing hypothesis. The final firmware meaning of stackMpid is HARDWARE_UNKNOWN.
 
@@ -146,9 +150,9 @@ VFPU attributes and context behavior have emulator models, but hardware conseque
 
 At the reviewed source boundary:
 
-- src/rt/hle.c owns guest ABI extraction and routes CreateThread/StartThread into the scheduler.
-- src/rt/sched.c owns the current dormant-thread creation, stack allocation, argument-copy, re-seeding, ready-state, and preemption model.
-- docs/HARDWARE_ORACLE.md defines the source-owned probe and publication limits.
+- [`src/rt/hle.c`](https://github.com/Jstar269/nakagawa-recomp/blob/main/src/rt/hle.c) owns guest ABI extraction and routes CreateThread/StartThread into the scheduler.
+- [`src/rt/sched.c`](https://github.com/Jstar269/nakagawa-recomp/blob/main/src/rt/sched.c) owns the dormant-thread creation, stack allocation, argument-copy, re-seeding, ready-state, and preemption model.
+- [`docs/HARDWARE_ORACLE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/HARDWARE_ORACLE.md) defines the source-owned probe and publication limits.
 
 These are SOURCE_VERIFIED_NAKAGAWA facts, not firmware-equivalence claims. The remaining compatibility debt is attribute legality/normalization, stackMpid allocation meaning, stack orientation, initial SP/GP/RA/registers, zero-size argument handling, lifecycle return codes, priority ordering, and hardware attribute consequences.
 

@@ -1,13 +1,14 @@
 # Nakagawa Recomp Wiki
 
-> [!IMPORTANT]
+> Maintained docs in the repository are authoritative; this page is a summary. Last reviewed 2026-09-16.
+>
 > Nakagawa Recomp is an experimental PSP static recompiler and native compatibility runtime—not a game download, firmware bundle, or general-purpose PSP emulator.
 
 | [🚀 **Getting Started**](Getting-Started) | [📊 **Current Status**](Current-Status) | [🏗️ **Architecture**](Architecture) |
 | --- | --- | --- |
-| Prepare the supported Windows toolchain and lawful local inputs. | See what is working, partial, open, and planned. | Follow the executable-to-native-runtime pipeline. |
-| [🧭 **Repository Tour**](Repository-Tour) | [🧪 **Verification**](Verification-and-Testing) | [🛠️ **Contributing**](Contributing) |
-| Find the recompiler, runtime, fixtures, and maintained docs. | Understand what each evidence tier can—and cannot—prove. | Make a focused, reviewable, public-safe change. |
+| Prepare the supported Windows toolchain and lawful local inputs. | See what is working, open, and planned across the project. | Follow the executable-to-native-runtime pipeline. |
+| [🎮 **Native Player**](Native-Player) | [🧪 **Verification**](Verification-and-Testing) | [🛠️ **Contributing**](Contributing) |
+| Standalone SDL3 desktop player and setup staging. | Understand what each evidence tier can—and cannot—prove. | Make a focused, reviewable, public-safe change. |
 
 ## At a glance
 
@@ -27,12 +28,13 @@ The public source contains the recompiler tooling, native runtime, synthetic fix
 
 | State | Area | Summary |
 | --- | --- | --- |
-| ✅ **Working** | Translation pipeline | ELF/PRX representation, analysis, code generation, native compilation, and substantial runtime/HLE infrastructure are public. |
-| 🟡 **Private acceptance** | HST route | A state-qualified private route has reached gameplay and completed matches; this is not public release or hardware proof. |
-| 🔴 **Open** | Audio | Rough/stuttering audio remains [open in #67](https://github.com/Jstar269/nakagawa-recomp/issues/67). |
-| 🔴 **Open** | Graphics | Transient menu corruption remains reproducible in [#69](https://github.com/Jstar269/nakagawa-recomp/issues/69); its root cause is not established. Portrait/profile images remain absent. |
-| 🔴 **Open** | Timing | Pacing has improved, but timing/coalescing acceptance remains [open in #70](https://github.com/Jstar269/nakagawa-recomp/issues/70). |
-| 🧭 **Planned** | Release target | Native 480x272 presentation, broader host support, and the full public fresh-machine workflow remain acceptance work. |
+| ✅ **Working** | Translation pipeline | ELF/PRX representation, analysis, code generation, native compilation, fail-closed interpreter floor, and substantial runtime/HLE infrastructure are public. |
+| ✅ **Working** | Native player | Clean-room SDL3 player UI (`build/nakagawa_player.exe`) connects bounded setup staging, asset census, library management, and gamepad navigation. |
+| 🛡️ **Boundary** | Evidence scope | The public-source boundary makes no claim about commercial title playability, private runtime routes, or hardware acceptance. Public-scope builds prove that fail-closed boundaries compile and pass synthetic regressions. |
+| 🔴 **Open** | Repository history | Unreachable commits after history rewrite require GitHub-side garbage collection ([#166](https://github.com/Jstar269/nakagawa-recomp/issues/166)). |
+| 🔴 **Open** | Graphics | Transient menu corruption remains under investigation in [#69](https://github.com/Jstar269/nakagawa-recomp/issues/69); no public-scope reproduction exists. |
+| 🟢 **Closed** | Past defect records | Audio stuttering ([#67](https://github.com/Jstar269/nakagawa-recomp/issues/67)) and rate drift ([#70](https://github.com/Jstar269/nakagawa-recomp/issues/70)) are closed; see the live issues. |
+| 🧭 **Planned** | Productization target | KIRK module decryption, full automated retail preparation, native 480x272 presentation, and in-game pause overlay remain unbuilt targets. |
 
 Read the complete [Current Status](Current-Status) page before interpreting a build or run result.
 
@@ -40,9 +42,9 @@ Read the complete [Current Status](Current-Status) page before interpreting a bu
 
 | Recompiler | Runtime | Host presentation |
 | --- | --- | --- |
-| [Static Recompiler](Static-Recompiler)<br>Loading, analysis, control flow, generated C, and fallback handling. | [Runtime and HLE](Runtime-and-HLE)<br>Guest state, memory, imports, scheduling, filesystem, and input. | [Graphics and Display](Graphics-and-Display)<br>Framebuffer, GE, Vulkan, scaling, and visual evidence. |
-| **Media and timing** | **Research and evidence** | **Project governance** |
-| [Audio and Media](Audio-and-Media)<br>SAS, ATRAC, output, buffering, and open acceptance. | [Hardware Research](Hardware-Research)<br>Physical PSP evidence, replication, and safe reporting. | [Publication and Provenance](Publication-and-Provenance)<br>Public/private boundaries, licensing, and audit posture. |
+| [Static Recompiler](Static-Recompiler)<br>Loading, analysis, control flow, generated C, and fail-closed dispatch. | [Runtime and HLE](Runtime-and-HLE)<br>Guest state, memory, imports, scheduling, filesystem, and input. | [Graphics and Display](Graphics-and-Display)<br>Framebuffer, GE, Vulkan, scaling, and visual evidence. |
+| **Player and staging** | **Media and timing** | **Project governance** |
+| [Native Player](Native-Player)<br>SDL3 desktop UI, ISO inspection, setup staging, and library management. | [Audio and Media](Audio-and-Media)<br>SAS, ATRAC3+, output, buffering, and decoder bridges. | [Publication and Provenance](Publication-and-Provenance)<br>Public/private boundaries, licensing, and audit posture. |
 
 ## Research companion
 
@@ -53,6 +55,6 @@ The [PSP Recompilation & Binary Translation Research site](https://recomp.jaycas
 | [Start Here](https://recomp.jaycast.net/start-here/)<br>[Static Recompilation Architecture](https://recomp.jaycast.net/static-recompilation-architecture/) | [Hardware Replication](https://recomp.jaycast.net/hardware-replication/)<br>[Hardware Findings Registry](https://recomp.jaycast.net/research/hardware-findings-registry/) | [Evidence Standard](https://recomp.jaycast.net/evidence-standard/)<br>[Nakagawa Case Study](https://recomp.jaycast.net/nakagawa-recomp-case-study/) |
 
 > [!NOTE]
-> The current implementation reference for this review is [`4eda0c4`](https://github.com/Jstar269/nakagawa-recomp/commit/4eda0c4f97ba0f74b7d0668411185624076d17be). Source, tests, the Makefile, current issues, and merged pull requests override older prose.
+> The current implementation reference for this review is [`d924e73`](https://github.com/Jstar269/nakagawa-recomp/commit/d924e73b105dbb4c96089275fd11cab582e4e16f). Source, tests, the Makefile, current issues, and merged pull requests override older prose.
 
-**Suggested route:** [Getting Started](Getting-Started) → [Build and Run](Build-and-Run) → [Architecture](Architecture)
+**Suggested route:** [Getting Started](Getting-Started) → [Build and Run](Build-and-Run) → [Native Player](Native-Player) → [Architecture](Architecture)

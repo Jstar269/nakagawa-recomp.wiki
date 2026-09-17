@@ -1,77 +1,66 @@
 # Architecture
 
-Nakagawa turns a user-supplied PSP executable or module into a native host program. The live source, tests, Makefile, and generated build metadata are authoritative when prose disagrees.
+> Maintained docs in the repository are authoritative; this page is a summary. Last reviewed 2026-09-16.
+
+Nakagawa Recomp translates user-supplied PSP executables and dynamic modules into C, links them with an authentic C runtime and platform services, and executes the result on modern host hardware.
 
 ## Pipeline
 
 ```mermaid
 flowchart LR
-    A["User-supplied<br/>PSP ELF / PRX"] --> B["Program image<br/>relocations + imports"]
+    A["User-supplied<br/>PSP ELF / PRXs"] --> B["Program image<br/>relocations + imports"]
     B --> C["Analysis<br/>CFG + ownership + entries"]
-    C --> D["Recompiler IR<br/>MIPS / VFPU semantics"]
-    D --> E["Generated C<br/>chunked translation units"]
-    E --> F["Portable runtime<br/>state + HLE + services"]
-    F --> G["Host backends<br/>SDL3 + Vulkan + audio + I/O"]
-    G --> H["Native host<br/>executable"]
+    C --> D["Translation<br/>tools/codegen.py"]
+    D --> E["Generated C<br/>chunked units"]
+    E --> F["Native runtime<br/>CpuState + HLE + sched"]
+    F --> G["Host backends<br/>SDL3 + Vulkan"]
+    G --> H["Native executable<br/>build/<game>/<game>.exe"]
 ```
 
-The input is a lawful local prerequisite, not a repository artifact. Offline analysis and translation produce generated source; the native runtime supplies guest state, memory, scheduling, HLE services, and platform backends.
+The offline analysis and translation pipeline runs on the development host; the native runtime executes generated functions and bridges OS/hardware boundaries. A standalone desktop player UI is provided in `src/player/` (`build/nakagawa_player.exe`).
 
 ## Responsibility map
 
-| Stage | Primary source | Responsibility |
+| Layer | Path | Responsibility |
 | --- | --- | --- |
 | **Load and relocate** | [`tools/prxload.py`](https://github.com/Jstar269/nakagawa-recomp/blob/main/tools/prxload.py) | Rebase modules, apply supported relocations, and build a flat guest image. |
-| **Imports and NIDs** | [`tools/imports.py`](https://github.com/Jstar269/nakagawa-recomp/blob/main/tools/imports.py) | Reconstruct import metadata used by code generation and HLE dispatch. |
-| **Analysis** | [`tools/analyze.py`](https://github.com/Jstar269/nakagawa-recomp/blob/main/tools/analyze.py) | Discover functions, ownership, entries, and control-flow metadata. |
-| **Translation** | [`tools/codegen.py`](https://github.com/Jstar269/nakagawa-recomp/blob/main/tools/codegen.py) | Emit C that operates on the shared guest-state ABI. |
-| **Compilation** | [`Makefile`](https://github.com/Jstar269/nakagawa-recomp/blob/main/Makefile) | Build generated translation units with the selected runtime profile. |
-| **Execution** | [`src/rt/`](https://github.com/Jstar269/nakagawa-recomp/tree/main/src/rt) | Run guest translation and provide HLE, scheduler, memory, graphics, media, filesystem, and input services. |
-| **Reference path** | [`src/ref/`](https://github.com/Jstar269/nakagawa-recomp/tree/main/src/ref) | Supply a separate verification interpreter; it is not linked into the normal game executable. |
+| **Imports and NIDs** | [`tools/imports.py`](https://github.com/Jstar269/nakagawa-recomp/blob/main/tools/imports.py) | Reconstruct PSP import NID metadata for code generation and runtime dispatch. |
+| **Analysis** | [`tools/analyze.py`](https://github.com/Jstar269/nakagawa-recomp/blob/main/tools/analyze.py) | Discover function boundaries, ownership, interior entries, and control flow. |
+| **Translation** | [`tools/codegen.py`](https://github.com/Jstar269/nakagawa-recomp/blob/main/tools/codegen.py) | Translate guest MIPS/Allegrex instructions into C chunks operating on `CpuState`. |
+| **Core services** | [`src/core/`](https://github.com/Jstar269/nakagawa-recomp/tree/main/src/core) | Manifest-derived title catalog, ISO parsing, and launch session management. |
+| **Native player** | [`src/player/`](https://github.com/Jstar269/nakagawa-recomp/tree/main/src/player) | Standalone SDL3 desktop launcher, ISO reader, setup wizard staging, and library state. |
+| **Runtime & HLE** | [`src/rt/`](https://github.com/Jstar269/nakagawa-recomp/tree/main/src/rt) | `CpuState` ABI, scheduler, fibers, memory helpers, HLE services, and renderer backends. |
+| **Reference path** | [`src/ref/`](https://github.com/Jstar269/nakagawa-recomp/tree/main/src/ref) | C++ reference interpreter used for differential verification; not part of normal builds. |
+| **Build driver** | [`Makefile`](https://github.com/Jstar269/nakagawa-recomp/blob/main/Makefile) | Two-phase build orchestrator (`pipeline` then `compile`). |
 
-## Portable semantics vs host backends
+## Authentic Guest Execution (LLE) doctrine
 
-```mermaid
-flowchart TB
-    subgraph Guest["Portable PSP-facing semantics"]
-        CPU["CPU / VFPU state"]
-        MEM["Guest memory + validation"]
-        HLE["HLE returns + errors"]
-        SCHED["Scheduler + waits + VBLANK"]
-        STREAM["Stream ownership"]
-    end
+Nakagawa follows the doctrine in [`docs/LLE_FIDELITY_ARCHITECTURE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/LLE_FIDELITY_ARCHITECTURE.md):
 
-    subgraph Boundary["Explicit host boundary"]
-        VFS["Filesystem / VFS"]
-        THREAD["Threads / coroutines"]
-        TIME["Timing"]
-        WINDOW["Window + input"]
-        AUDIO["Audio"]
-        GPU["Vulkan / presentation"]
-        TOOLS["Processes + dynamic libraries"]
-    end
+$$\text{CORRECTNESS / FIDELITY} > \text{ARCHITECTURAL CLEANLINESS} > \text{GENERALITY} > \text{SHORT-TERM EASE}$$
 
-    Guest --> Boundary
-```
+1. **Primacy of Guest Execution:** All guest code—including dynamic vendor PRX middleware (`libfont.prx`, `scePsmf_library.prx`)—executes as recompiled MIPS instructions rather than being rewritten in host C.
+2. **Role of HLE:** HLE is strictly restricted to platform OS/kernel boundaries that inherently require host implementation (fibers/threads, Vulkan GE command submission, SDL3 audio, raw I/O). HLE is never used as a bypass shortcut.
+3. **Staged Roadmap:** HLE $\longrightarrow$ Co-simulation $\longrightarrow$ LLE. Phase 1 plan focuses on zero-initializing BSS and segment extents, auditing `tools/codegen.py` for `$s0` register preservation, eliminating `INIT_WALKER_GUARD`, and revalidating historical walker bypass rationale ([`docs/HLE_AND_WORKAROUND_INVENTORY.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/HLE_AND_WORKAROUND_INVENTORY.md)).
+4. **Five-Tier HLE Budget:**
+   - Tier 1 (`ORIGINAL_GUEST_EXECUTION`): Target $\ge 90\%$ of all executed instructions.
+   - Tier 2 (`LLE_RUNTIME`): Low-level virtualization services (register state, MIPS ABI compliance, dispatch latching).
+   - Tier 3 (`GENERIC_HLE`): Platform OS/kernel abstractions.
+   - Tier 4 (`TITLE_SPECIFIC_HLE`): Title-specific hooks/memory writes (driven to 0).
+   - Tier 5 (`PATCH/WORKAROUND`): Fake-success stubs and bypasses (driven to 0).
 
-Portable guest semantics should not depend on a drive letter, Win32 handle, Windows fiber, or one window API. Windows 11 x64 with PowerShell/MSYS2 UCRT64, SDL3, and Vulkan is the first-class development and validation host today. Linux and macOS are future native targets; a POSIX/ucontext or host-neutral object compile is not an end-to-end port claim.
+## Load-bearing execution boundaries
 
-See the repository's [platform-portability plan](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PLATFORM_PORTABILITY.md).
+- **`CpuState` ABI:** Defined in `src/rt/recomp.h`. General registers `r[32]`, HI/LO, PC, FPU `f[32]`, VFPU `v[128]`, and control states. MIPS `$ra` is `r[31]` (there is no separate `lr`).
+- **Fail-closed interpreter floor (#118):** The production interpreter executes omitted or uncompiled AOT gaps. Only analyzer-owned executable spans carry executable authority; unsupported forms fail closed.
+- **Latch semantics (#126):** Computed `jr`/`jalr` targets are latched at transfer before link writes and delay slot.
+- **Continuation contract (#127):** Linked calls pass explicit `target` and `resume_pc` through `dispatch_call()`. CALL and TAIL crossings are distinct; live `$ra` is not used as a resume descriptor.
+- **Cosimulation gate (#128):** `mingw32-make cosim-selftest` differential comparator verifies AOT and interpreter instruction traces, memory writes, and architectural state over synthetic cells.
+- **Dynamic chunking:** Generated C is split into chunks based on discovered functions and `FUNCS_PER_CHUNK`; generated C files must never be hand-edited.
+- **Two-phase Make build:** `all` invokes `pipeline` to emit chunks, then `compile` to parse the Makefile with discovered chunk files.
 
-## Load-bearing boundaries
+## Build and optimization profiles
 
-| Boundary | Contract |
-| --- | --- |
-| **Guest state ABI** | `src/rt/recomp.h` defines `CpuState`: general registers, HI/LO, PC and delay-slot state, FPU/VFPU state, modeled status, and runtime bookkeeping. Generated code and runtime consumers must agree on its layout. |
-| **Generated source** | `build/<game>/*_recomp*.c` is reproducible output. Chunk count depends on discovered functions and `FUNCS_PER_CHUNK`; generated C must not be hand-edited. |
-| **HLE handoff** | Guest calls cross into registered NID/HLE handlers, scheduler/memory helpers, and host backends. Unknown or generic-success handlers are not equivalent to fully implemented PSP services. |
-| **Evidence boundary** | A successful local route establishes that a path executed. It does not by itself establish public reproducibility, PSP hardware behavior, or general title support. |
+For HST, the default profile uses runtime `-O2` and generated code `-O1`. Generic or unqualified titles default to `-O0/-O0`. Overrides (`RUNTIME_OPT`, `RECOMP_OPT`) remain supported on direct Make and `nk_manager.ps1`.
 
-## Build profiles
-
-The current HST profile uses runtime `-O2` and generated code `-O1`. Generic or unqualified titles remain at `-O0/-O0`; explicit overrides are supported. This split is a title profile, not a universal recompiler requirement.
-
-> [!TIP]
-> For the conceptual model, read [Static Recompilation Architecture](https://recomp.jaycast.net/static-recompilation-architecture/) and [PSP Executable Model](https://recomp.jaycast.net/psp-executable-model/). For source ownership, use the [Repository Tour](Repository-Tour).
-
-**Next:** [Static Recompiler](Static-Recompiler) → [Runtime and HLE](Runtime-and-HLE)
+**Maintained guides:** [`docs/ARCHITECTURE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/ARCHITECTURE.md) · [`docs/LLE_FIDELITY_ARCHITECTURE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/LLE_FIDELITY_ARCHITECTURE.md) · [`docs/NATIVE_PLAYER_ARCHITECTURE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/NATIVE_PLAYER_ARCHITECTURE.md)

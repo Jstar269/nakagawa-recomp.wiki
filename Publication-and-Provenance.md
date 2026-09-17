@@ -1,52 +1,64 @@
 # Publication and Provenance
 
+> Maintained docs in the repository are authoritative; this page is a summary. Last reviewed 2026-09-16.
+
 > [!IMPORTANT]
-> The public source repository and this Wiki are deliberately smaller than the full development environment. A technical result, clean scan, or successful run is not automatically legal clearance.
+> The public source repository and this Wiki are deliberately smaller than the full development environment. Publication gates are engineering containment controls, not legal clearance, a release announcement, or permission to redistribute proprietary assets.
 
-## Public/private boundary
+## Public and private boundary
 
-| ✅ Public project | 🔒 Kept local/private |
+| ✅ Public project | 🔒 Kept local / private |
 | --- | --- |
-| Generic recompiler and runtime source | ISO/CSO/PBP and retail executables |
-| Source-owned synthetic fixtures | Decrypted retail PRXs and generated retail-title C |
-| Public tests and verification tooling | Proprietary assets, saves, routes, captures, dumps, and derived bytes |
-| Maintained public documentation | Keys, secrets, device identifiers, private paths, and private Git history |
-| Published specifications and properly attributed upstream material | Private provenance/legal-review work products |
+| Generic recompiler and runtime source | Retail ISO/CSO/PBP and game executables |
+| Clean-room SDL3 player UI and core services | Decrypted retail PRXs and generated retail C |
+| Source-owned synthetic fixtures and tests | Proprietary game assets, saves, captures, and dumps |
+| Maintained public documentation and schemas | Cryptographic keys, secrets, device identifiers, and local paths |
+| Pinned VFPU lookup tables with upstream provenance | Private oracle traces, private routes, and historical Git history |
+| Machine-readable provenance ledger and SBOM | Excluded PGF/PGD/ISO/audio implementation files |
 
 Users supply their own lawful inputs locally. Unknown publication status means **do not publish**.
 
-## Source lineage and licence
+## Source lineage and licensing
 
-Nakagawa began from sal063's PSP Recompilation Project and has substantially extended the codebase. Current source and [`NOTICE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/NOTICE.md) preserve project-level and inherited component notices.
+Nakagawa began as a fork of sal063's PSP Recompilation Project (GPL-2.0-or-later) and has substantially extended and modified that codebase. Upstream provenance notices are preserved in [`NOTICE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/NOTICE.md):
 
-| Scope | Current statement |
+| Scope | Declaration |
 | --- | --- |
-| **Repository-level declaration** | GPL-3.0-or-later |
-| **Inherited files/components** | May retain GPL-2.0-or-later or other upstream-specific notices |
-| **Combined configurations** | Require separate review; the root licence does not clear every component combination |
+| **Repository-level project declaration** | GPL-3.0-or-later |
+| **Inherited components and files** | Retain GPL-2.0-or-later, LGPL-2.1-or-later (FFmpeg ATRAC3+ subset), zlib (SDL3), or upstream terms |
+| **Combined configurations** | Require separate review; the root declaration does not grant clearance for every combined distribution |
 
-The public-safe profile intentionally excludes disputed or restricted components and uses fail-closed backends where required.
+## Excluded surfaces and font status
 
-## Publication audit
+The machine-readable policy in [`assets/public_source_profile.json`](https://github.com/Jstar269/nakagawa-recomp/blob/main/assets/public_source_profile.json) enforces explicit exclusions:
+
+- **PGF font payloads and parser:** Four replacement PGF payloads evaluated during local development were copied from PPSSPP (`jpn0.pgf`, `kr0.pgf`, `ltn0.pgf`, `ltn8.pgf`). While their headers descend from open typefaces (Source Han Sans, Ume Hy Gothic), their exact release sources and manual modification history remain unresolved. **Font payloads remain excluded from the public source profile pending qualified review; they are NOT cleared or redistributable.** Public-safe builds link `src/rt/pgf_unavailable.c`. Authentic LLE rendering requires genuine user-supplied firmware fonts from `flash0:/font/`.
+- **PGD and amctrl:** Installed-data and cryptographic backends are excluded; public-safe builds link `src/rt/pgd_unavailable.c`.
+- **Sal063-derived ISO/VFS and SDL audio backends:** Excluded pending public review; public-safe builds link `src/rt/iso_unavailable.c` and `src/rt/audio_unavailable.c`.
+- **Title manifests:** Title-specific manifests (`assets/titles/hst-ucus98701.json`) are Git-ignored and excluded from publication; only generic and synthetic manifests are public.
+
+## Publication gates and audit controls
+
+Public-source integrity is maintained through strict engineering gates ([`docs/PUBLICATION_READINESS.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PUBLICATION_READINESS.md)):
 
 ```mermaid
 flowchart LR
-    A["Tracked Git blobs"] --> C["Content + path inspection"]
-    B["Working-tree bytes"] --> C
-    C --> D["Prohibited classes<br/>magic + file checks"]
-    D --> E["Secret scanning<br/>filename safety"]
-    E --> F["LFS / gitlink integrity"]
-    F --> G["Deterministic manifest<br/>reviewable report"]
+    A["Exact Tree Binding<br/>git write-tree"] --> B["Policy & Provenance<br/>profile + ledger"]
+    B --> C["Candidate Export<br/>single fresh commit"]
+    C --> D["History & Object Audit<br/>reachable commit scan"]
+    D --> E["Supply Chain<br/>SBOM + notices"]
+    E --> F["Source-Owned Builds<br/>synthetic gates pass"]
 ```
 
-The audit helps inspect tracked/working-tree content, prohibited classes, file magic, secrets, path safety, and repository-object integrity. It is an engineering gate for qualified review—not self-attestation or a substitute for legal advice.
+1. **Exact-tree binding:** Audits bind to the `git write-tree` result for the staged index or an immutable commit. Unstaged edits do not count as evidence.
+2. **Path authority:** Every included path must have an explicit record in the externally trusted provenance ledger (`assets/public_provenance_ledger.json`).
+3. **Tripwire vs Attestation:** `--provenance-self-consistency` is a developer tripwire only (used in pre-commit and local verification); it verifies internal consistency but cannot authorize new paths. Path attestation requires the maintainer's trusted external ledger.
+4. **Candidate export:** `python tools/build_public_export.py --public-safe-profile --export-dir <staging>` builds a deterministic export.
+5. **Ledger refresh helper:** `python tools/provenance_refresh.py` stages the worktree, regenerates the ledger from the index, and verifies both audit legs in the required order.
+6. **Out-of-band private root detection:** Sensitive host paths are passed via `--private-root` or `PUBLISH_AUDIT_PRIVATE_ROOTS` so developer paths are not checked into Git.
 
 ## Two-repository model
 
-| Public repository | Private historical archive |
-| --- | --- |
-| Canonical for publishable generic source, public docs, CI, and contributions. | Canonical for title-derived evidence, private oracle material, routes, captures, and historical private records. |
+The active public repository (`Jstar269/nakagawa-recomp`) deliberately begins with the sanitized restoration lineage; former development history must not be reconnected. Private title routes, keys, saves, and captures remain in local or private archival storage.
 
-Never move a private ref, input, or derived artifact into the public Wiki.
-
-**Operational contracts:** [`PUBLICATION_READINESS.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PUBLICATION_READINESS.md) · [`PUBLIC_SOURCE_PROFILE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PUBLIC_SOURCE_PROFILE.md) · [`NOTICE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/NOTICE.md)
+**Operational contracts:** [`docs/PUBLICATION_READINESS.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PUBLICATION_READINESS.md) · [`docs/PUBLIC_SOURCE_PROFILE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PUBLIC_SOURCE_PROFILE.md) · [`NOTICE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/NOTICE.md) · [`font/README.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/font/README.md)
