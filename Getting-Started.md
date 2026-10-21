@@ -1,82 +1,48 @@
 # Getting Started
 
-> Maintained docs in the repository are authoritative; this page is a summary. Last reviewed 2026-09-16.
+> Pointers only. Each step links to the maintained document that holds the details, and the repository's docs are authoritative.
 
 > [!IMPORTANT]
-> The documented development baseline is **Windows 11 x64**. Linux and macOS are future native targets, not supported end-to-end workflows today ([`docs/PLATFORM_PORTABILITY.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PLATFORM_PORTABILITY.md)).
+> Windows 11 x64 is the only supported player platform today. Linux, macOS and Android are roadmap items ([PROJECT_MODEL.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PROJECT_MODEL.md)).
 
-Nakagawa Recomp is a developer-facing PSP static-recompilation project. Its deepest validation target is *Hot Shots Tennis: Get a Grip*, USA (`UCUS-98701`); the public repository is not an arbitrary-game launcher.
+## 1. Know what it is
 
-## Supported baseline
+Read the [Home](Home) page and the [README](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md). Nakagawa Recomp is not an emulator, and it includes no game: you need a game you own.
 
-| Component | Current requirement |
-| --- | --- |
-| **Host OS** | Windows 11 x64 |
-| **Shell** | PowerShell 7.6+ (`pwsh`); Windows PowerShell 5.1 is not supported |
-| **Python** | CPython 3.14.x on `PATH` |
-| **Compiler/build** | MSYS2 UCRT64 GCC/G++ and GNU Make |
-| **Runtime libraries** | SDL3 (`mingw-w64-ucrt-x86_64-sdl3`) |
-| **Graphics** | Current Vulkan SDK, loader, and Vulkan-capable GPU |
+## 2. Check your machine
 
-Install the MSYS2 UCRT64 packages:
+You need Windows 11 x64 and a Vulkan-capable graphics card with current drivers. See "What you need" in [Playing your own games](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md).
 
-```bash
-pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-make \
-    mingw-w64-ucrt-x86_64-sdl3 mingw-w64-ucrt-x86_64-vulkan-headers mingw-w64-ucrt-x86_64-vulkan-loader
-```
+## 3. Install the toolchain
 
-Run the repository doctor before building:
+[SETUP.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md) lists the supported baseline and the install steps: PowerShell 7.4 or later, CPython 3.14.x, the MSYS2 UCRT64 packages (GCC, GNU Make, SDL3 and the Vulkan loader), and the Vulkan SDK. Windows PowerShell 5.1 is not supported.
 
-```powershell
-.\nk.ps1 Doctor -Scope build
-```
+## 4. Build the player
 
-(`tools/nk_doctor.py` is canonical; `tools/hst_doctor.py` is a deprecated forwarding wrapper). The [setup guide](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md) is authoritative for detailed toolchain and runtime-DLL (`SDL3.dll`, `vulkan-1.dll`) setup.
+From a clone of the repository, run `mingw32-make player`, the command the [README](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md) uses. It produces `build/nakagawa_player.exe`. [SETUP.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md) covers the runtime DLLs and how to run the player.
 
-## Quick path
+## 5. Try the showcase without a game
 
-```mermaid
-flowchart LR
-    A["1 · Clone public source"] --> B["2 · Install toolchain"]
-    B --> C["3 · Run nk.ps1 Doctor"]
-    C --> D["4 · Supply local inputs"]
-    D --> E["5 · nk_manager BuildFull"]
-    E --> F["6 · Run / Verify"]
-```
+`mingw32-make player showcase` builds two project-written PSP demos, and the player finds them on its own (see the [README](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md)). The showcase build needs the PSPDEV toolchain installed in WSL. [SHOWCASE.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SHOWCASE.md) explains that requirement and what the demos do.
 
-| Step | Action | Notes |
-| --- | --- | --- |
-| **1–3 · Prepare** | Clone the repository, install toolchain, and run `.\nk.ps1 Doctor`. | Verifies compiler, Python, SDL3, and Vulkan discovery. |
-| **4 · Supply inputs** | Populate `place_game_here/` with your own lawful local files. | Private inputs stay in Git-ignored storage. |
-| **5 · Build** | Run `.\nk_manager.ps1 -Action BuildFull -TitleManifest assets/titles/hst-ucus98701.json -GameName hst`. | Refreshes analysis and generated C before native compilation. |
-| **6 · Run** | Launch with `.\nk_manager.ps1 -Action Run -TitleManifest assets/titles/hst-ucus98701.json -GameName hst`. | Or compile the standalone player via `mingw32-make player`. |
+## 6. Play a game you own
 
-## Required local game files
+[Playing your own games](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md) is the authority. In short:
 
-The repository intentionally excludes all game content. Private inputs reside in the Git-ignored `place_game_here/` directory:
+- Add a disc image of a game you own, in uncompressed standard `.iso` format. The player identifies the disc and shows a compatibility checklist.
+- **Build package** recompiles the title on your machine. It needs the developer toolchain from step 3.
+- Most retail discs also need an unencrypted executable, or your own local key file for the built-in decryption step.
+- Everything the build makes stays in your user data folder. No game data is downloaded. The player may fetch its pinned build tools, but only after you consent ([README](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md)).
 
-```text
-place_game_here/
-├── EBOOT.elf                    # decrypted flat build input
-├── ISO/<game>.iso
-└── EXTRACTED/
-    ├── decrypted/
-    │   ├── libfont.prx
-    │   ├── scePsmf_library.prx
-    │   └── scePsmfP_library.prx
-    └── PSP_GAME/
-        ├── SYSDIR/EBOOT.BIN     # PSP header/BSS metadata
-        └── USRDIR/xbdata_extracted/
-```
+## 7. Optional: fonts
 
-- Extract the asset tree using the repository-owned extractor:
-  ```powershell
-  python tools/extract_xb.py place_game_here/EXTRACTED/PSP_GAME/USRDIR/xbdata --output place_game_here/EXTRACTED/PSP_GAME/USRDIR/xbdata_extracted -v
-  ```
-  `libxb` is no longer used; extraction is entirely handled by `tools/extract_xb.py`.
-- Decrypted PRX modules (`libfont.prx`, `scePsmf_library.prx`, `scePsmfP_library.prx`) can be dumped from your own legally obtained copy via PPSSPP Developer Tools (**Settings > Tools > Developer Tools > Dump PRX**).
+Authentic in-game typography uses font files dumped from your own PSP. The project does not supply them. See [Playing your own games](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md) and the "System fonts" section of [SETUP.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md).
+
+## 8. Go further
+
+- [Compatibility](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/COMPATIBILITY.md): what is tested, per title and per subsystem.
+- [Debugging](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/DEBUGGING.md): diagnostics and safe local troubleshooting.
+- [Contributing](https://github.com/Jstar269/nakagawa-recomp/blob/main/CONTRIBUTING.md): focused changes, verification gates and sign-off. Automated and AI-assisted contributors also follow [AGENTS.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/AGENTS.md).
 
 > [!CAUTION]
-> Do not put ISOs, PBP files, firmware modules, keys, proprietary assets, generated retail C, saves, or private paths into issues, pull requests, or Wiki pages. If publication status is uncertain, keep the material private.
-
-Continue with [Build and Run](Build-and-Run), [Native Player](Native-Player), and [Current Status](Current-Status).
+> Never put game files, disc images, keys, decrypted modules, saves or local paths in an issue, pull request or wiki page. Report security vulnerabilities privately, as [SECURITY.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/SECURITY.md) describes.

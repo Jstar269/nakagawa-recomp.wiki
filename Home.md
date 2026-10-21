@@ -1,60 +1,31 @@
-# Nakagawa Recomp Wiki
+# Nakagawa Recomp
 
-> Maintained docs in the repository are authoritative; this page is a summary. Last reviewed 2026-09-16.
->
-> Nakagawa Recomp is an experimental PSP static recompiler and native compatibility runtime—not a game download, firmware bundle, or general-purpose PSP emulator.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Jstar269/nakagawa-recomp/main/docs/images/brand/nakagawa-mark-light.svg" width="96" height="96" alt="Nakagawa mark">
+</p>
 
-| [🚀 **Getting Started**](Getting-Started) | [📊 **Current Status**](Current-Status) | [🏗️ **Architecture**](Architecture) |
-| --- | --- | --- |
-| Prepare the supported Windows toolchain and lawful local inputs. | See what is working, open, and planned across the project. | Follow the executable-to-native-runtime pipeline. |
-| [🎮 **Native Player**](Native-Player) | [🧪 **Verification**](Verification-and-Testing) | [🛠️ **Contributing**](Contributing) |
-| Standalone SDL3 desktop player and setup staging. | Understand what each evidence tier can—and cannot—prove. | Make a focused, reviewable, public-safe change. |
+> This wiki is a set of pointers. The maintained documents in the repository are authoritative; if this page and a maintained document disagree, the document wins. Refreshed 2026-10-21.
 
-## At a glance
+**Your PSP games, recompiled into native Windows programs.**
 
-| Project dimension | Current public truth |
-| --- | --- |
-| **Deepest title validation** | *Hot Shots Tennis: Get a Grip*, USA (`UCUS-98701`) |
-| **Current first-class host** | Windows 11 x64 |
-| **Future native targets** | Linux and macOS; not supported end-to-end today |
-| **Compatibility scope** | Title-focused research; general PSP compatibility is not claimed |
-| **Guest framebuffer** | 480x272 |
-| **Current host presentation** | Resizable 960x544 start; a selectable native 480x272/1x mode is not implemented |
-| **Public release state** | Fresh-machine, public-source, user-supplied-input acceptance is not yet complete |
+Nakagawa Recomp is a static recompiler and native runtime for PSP games. The game's MIPS code is translated ahead of time into C and compiled into a real Windows program, and a native runtime supplies the PSP's system services, audio and an SDL3 + Vulkan renderer. When something is not supported yet, it stops at a named boundary with a plain message and never fakes success. The project ships no games, firmware, keys or Sony fonts, and nothing downloads game data: you bring your own.
 
-The public source contains the recompiler tooling, native runtime, synthetic fixtures, reference-interpreter support, and audit/verification infrastructure. Users provide their own lawful title inputs locally. Retail game binaries, decrypted modules, keys, proprietary assets, generated retail-title C, saves, and private oracle material are not distributed.
+Part of the Nakagawa family, with [hst-decomp](https://github.com/Jstar269/hst-decomp), the matching decompilation of *Hot Shots Tennis: Get a Grip*.
 
-## Current signal
+## Start here
 
-| State | Area | Summary |
-| --- | --- | --- |
-| ✅ **Working** | Translation pipeline | ELF/PRX representation, analysis, code generation, native compilation, fail-closed interpreter floor, and substantial runtime/HLE infrastructure are public. |
-| ✅ **Working** | Native player | Clean-room SDL3 player UI (`build/nakagawa_player.exe`) connects bounded setup staging, asset census, library management, and gamepad navigation. |
-| 🛡️ **Boundary** | Evidence scope | The public-source boundary makes no claim about commercial title playability, private runtime routes, or hardware acceptance. Public-scope builds prove that fail-closed boundaries compile and pass synthetic regressions. |
-| 🔴 **Open** | Repository history | Unreachable commits after history rewrite require GitHub-side garbage collection ([#166](https://github.com/Jstar269/nakagawa-recomp/issues/166)). |
-| 🔴 **Open** | Graphics | Transient menu corruption remains under investigation in [#69](https://github.com/Jstar269/nakagawa-recomp/issues/69); no public-scope reproduction exists. |
-| 🟢 **Closed** | Past defect records | Audio stuttering ([#67](https://github.com/Jstar269/nakagawa-recomp/issues/67)) and rate drift ([#70](https://github.com/Jstar269/nakagawa-recomp/issues/70)) are closed; see the live issues. |
-| 🧭 **Planned** | Productization target | KIRK module decryption, full automated retail preparation, native 480x272 presentation, and in-game pause overlay remain unbuilt targets. |
+- [Getting Started](Getting-Started): the newcomer path, step by step, with links to the maintained setup and game guides.
+- [FAQ](FAQ): short answers on emulation, bundled content, supported games and platforms, and bug reports.
+- [Graphics and Display](Graphics-and-Display) and [Audio and Media](Audio-and-Media): pointers into the maintained docs for those subsystems.
 
-Read the complete [Current Status](Current-Status) page before interpreting a build or run result.
+## Maintained docs
 
-## Explore the manual
-
-| Recompiler | Runtime | Host presentation |
-| --- | --- | --- |
-| [Static Recompiler](Static-Recompiler)<br>Loading, analysis, control flow, generated C, and fail-closed dispatch. | [Runtime and HLE](Runtime-and-HLE)<br>Guest state, memory, imports, scheduling, filesystem, and input. | [Graphics and Display](Graphics-and-Display)<br>Framebuffer, GE, Vulkan, scaling, and visual evidence. |
-| **Player and staging** | **Media and timing** | **Project governance** |
-| [Native Player](Native-Player)<br>SDL3 desktop UI, ISO inspection, setup staging, and library management. | [Audio and Media](Audio-and-Media)<br>SAS, ATRAC3+, output, buffering, and decoder bridges. | [Publication and Provenance](Publication-and-Provenance)<br>Public/private boundaries, licensing, and audit posture. |
-
-## Research companion
-
-The [PSP Recompilation & Binary Translation Research site](https://recomp.jaycast.net/) is the visual research companion to this project manual.
-
-| Learn | Measure | Verify |
-| --- | --- | --- |
-| [Start Here](https://recomp.jaycast.net/start-here/)<br>[Static Recompilation Architecture](https://recomp.jaycast.net/static-recompilation-architecture/) | [Hardware Replication](https://recomp.jaycast.net/hardware-replication/)<br>[Hardware Findings Registry](https://recomp.jaycast.net/research/hardware-findings-registry/) | [Evidence Standard](https://recomp.jaycast.net/evidence-standard/)<br>[Nakagawa Case Study](https://recomp.jaycast.net/nakagawa-recomp-case-study/) |
-
-> [!NOTE]
-> The current implementation reference for this review is [`d924e73`](https://github.com/Jstar269/nakagawa-recomp/commit/d924e73b105dbb4c96089275fd11cab582e4e16f). Source, tests, the Makefile, current issues, and merged pull requests override older prose.
-
-**Suggested route:** [Getting Started](Getting-Started) → [Build and Run](Build-and-Run) → [Native Player](Native-Player) → [Architecture](Architecture)
+- [README](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md): what the project is, and the quick start.
+- [Documentation index](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/README.md): every maintained guide, organized by task.
+- [Setup](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md) and [Playing your own games](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md).
+- [Showcase demos](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SHOWCASE.md): two project-written demos that run without any game.
+- [Compatibility](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/COMPATIBILITY.md) and [Project model and roadmap](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PROJECT_MODEL.md).
+- [Architecture](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/ARCHITECTURE.md): how the pipeline and runtime fit together.
+- [Status summary](https://github.com/Jstar269/nakagawa-recomp/blob/main/ISSUES.md) and [open issues](https://github.com/Jstar269/nakagawa-recomp/issues): the live work.
+- [Draft v0.0.1 release notes](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md) (status: draft).
+- [Contributing](https://github.com/Jstar269/nakagawa-recomp/blob/main/CONTRIBUTING.md) and [Security](https://github.com/Jstar269/nakagawa-recomp/blob/main/SECURITY.md).

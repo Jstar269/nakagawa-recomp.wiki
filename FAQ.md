@@ -1,55 +1,43 @@
 # FAQ
 
-> Maintained docs in the repository are authoritative; this page is a summary. Last reviewed 2026-09-16.
+> Short answers. The linked maintained documents are authoritative.
 
-## Is Nakagawa Recomp an emulator?
+## Is it an emulator?
 
-No. It is an experimental static recompiler and native compatibility runtime: offline tools translate a user-supplied PSP ELF/PRX into C, and a native host executable runs the generated code alongside an authentic C runtime and HLE services. It is title-focused and does not claim general-purpose PSP emulation.
+No. It is a static recompiler: the game's program code is translated ahead of time into C and compiled into a native Windows program, which runs on a native runtime that supplies the PSP's system services, audio and renderer.
 
-## Does the repository contain Hot Shots Tennis: Get a Grip?
+## Does it include games, keys, firmware or fonts?
 
-No. The public repository and Wiki exclude the game, firmware modules, decrypted retail inputs, proprietary assets, keys, generated retail-title output, and private traces. Users must supply required files from their own lawfully obtained copy locally.
+No. The repository and the player ship no games, firmware, keys or Sony fonts, and nothing downloads game data. You supply your own files; [Playing your own games](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md) says what the player needs.
 
-## Does it support arbitrary PSP games?
+## Which games work?
 
-Not as a current promise. The recompiler toolkit has been decoupled from legacy title-specific names and entry points ([`docs/TITLE_MANAGER_DECOUPLING.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/TITLE_MANAGER_DECOUPLING.md)), but multi-title generalization remains governed by the engineering boundaries in [`docs/PORTING.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PORTING.md).
+Compatibility is tracked per title in [COMPATIBILITY.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/COMPATIBILITY.md). The project makes no claim that a retail title plays out of the box from an ISO alone. *Hot Shots Tennis: Get a Grip* is the flagship target, and the [README](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md) also names a second title, PAC-MAN Championship Edition, which reaches its menu and plays a stage. Use the table in COMPATIBILITY.md for the current state of each title.
 
-## What is the Native Player?
+## Can I add my ISO and just play it?
 
-The native player is a standalone, cross-platform SDL3 desktop application (`build/nakagawa_player.exe`, `src/player/`) designed to provide a zero-terminal desktop launcher with native ISO selection, setup wizard staging, and library management, replacing the prototype web dashboard ([`docs/NATIVE_PLAYER_ARCHITECTURE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/NATIVE_PLAYER_ARCHITECTURE.md)).
+Not yet, end to end. Adding an ISO identifies the disc and shows what will and will not work. Building the package needs the developer toolchain, and most retail discs also need an unencrypted executable or your own local key file. One-click play from an ISO is in the works ([#308](https://github.com/Jstar269/nakagawa-recomp/issues/308)).
 
-## What is the Authentic Guest Execution (LLE) doctrine?
+## What platforms are supported?
 
-Nakagawa follows the engineering priority: $\text{Fidelity} > \text{Cleanliness} > \text{Generality} > \text{Ease}$. Rather than rewriting game subsystems or vendor middleware in host C/C++, all original MIPS machine code and dynamic PRX modules execute directly. High-Level Emulation (HLE) is strictly restricted to platform OS/kernel host boundaries (fibers, Vulkan GE rasterization, SDL3 audio, raw I/O), not used as a bypass shortcut ([`docs/LLE_FIDELITY_ARCHITECTURE.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/LLE_FIDELITY_ARCHITECTURE.md)).
+Windows 11 x64 is the only supported player platform today ([Playing your own games](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md)). Linux, macOS and Android are roadmap items, tracked in open issues [#306](https://github.com/Jstar269/nakagawa-recomp/issues/306), [#329](https://github.com/Jstar269/nakagawa-recomp/issues/329) and [#360](https://github.com/Jstar269/nakagawa-recomp/issues/360), and described in [PROJECT_MODEL.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PROJECT_MODEL.md). [SETUP.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md) also documents a bounded headless Linux showcase route for the runtime. That route is not the player.
 
-## Is 480x272 the current host window?
+## What does "fails closed" mean?
 
-480x272 is the PSP guest framebuffer size. The current SDL path starts a resizable 960x544 host window, which is 2x-style presentation rather than native PSP window sizing. A user-selectable 480x272/1x host mode is planned; internal render scale, host-window size, and final filtering are separate concepts.
+When something is unsupported, missing or not yet implemented, the software stops at a named boundary and says so, instead of pretending it worked. A build or run can therefore stop early on purpose.
 
-## Which host platforms are supported?
+## Is it affiliated with Sony?
 
-Windows 11 x64 is the primary development and validation host. Portable core objects compile host-neutrally, but full Linux and macOS support remains future work ([`docs/PLATFORM_PORTABILITY.md`](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PLATFORM_PORTABILITY.md)).
+No. It is not affiliated with or endorsed by Sony Interactive Entertainment, Clap Hanz, or the upstream authors ([README](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md)).
 
-## Why generate C?
+## What license is it under?
 
-Generated C is a reviewable, portable boundary between PSP instruction translation and the native compiler/runtime. It makes generated-source freshness, dependency tracking, and ABI agreement explicit. It is not a claim that C is the PSP's native execution model.
+GPL-3.0-or-later ([LICENSE](https://github.com/Jstar269/nakagawa-recomp/blob/main/LICENSE)). Some files keep GPL-2.0-or-later or their upstream terms, and [NOTICE.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/NOTICE.md) records the lineage.
 
-## Why is real PSP hardware used?
+## Where is the live work?
 
-A recompiler and an emulator can agree with each other while both being wrong. Physical PSP hardware running custom firmware executes on genuine Allegrex silicon and provides external ground truth for under-documented edge cases (DMA concurrency, VFPU NaN/Inf quieting, display interrupt masking).
+In the [open issues](https://github.com/Jstar269/nakagawa-recomp/issues). Closed issues record what was established, with its limits. [ISSUES.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/ISSUES.md) is the status summary, and it deliberately carries no counts.
 
-## Can I contribute results from my PSP?
+## How do I report a bug?
 
-Yes, through the public replication and experiment workflow. Use source-owned synthetic probes, record console model and firmware metadata, separate observation from inference, and submit only redacted/public-safe artifacts. Start with [Hardware Research](Hardware-Research) and the external [research runbook](https://recomp.jaycast.net/how-to-run-a-psp-research-experiment/).
-
-## Why are some APIs incomplete?
-
-HLE coverage is an evidence-driven compatibility surface. An unknown or unregistered operation fails closed so the gap remains visible, rather than faking success to advance execution.
-
-## What is a resume entry?
-
-It is an interior or alternate entry that re-enters an existing function with live state, rather than a normal callable function start. Treating every reached address as a fresh function can corrupt ownership and stack assumptions; see [Static Recompiler](Static-Recompiler).
-
-## What does public-safe mean?
-
-It means a source tree, fixture, report, or Wiki page can be shared without private inputs, restricted game material, keys, local identifiers, or unsupported legal/provenance claims. When uncertain, keep it private.
+Open an issue on the [issue tracker](https://github.com/Jstar269/nakagawa-recomp/issues). Do not attach game files, disc images, keys, decrypted modules, saves or local paths. Report security vulnerabilities privately, using the **Report a vulnerability** button on the [Security tab](https://github.com/Jstar269/nakagawa-recomp/security), and do not open a public issue for them ([SECURITY.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/SECURITY.md)).
