@@ -2,19 +2,31 @@
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
+- [Compatibility](Compatibility)
 - [FAQ](FAQ)
+- [Roadmap](Roadmap)
+- [Contributing](Contributing)
+- [Glossary](Glossary)
 
-### Maintained docs
+### For players
+
+- [Playing your own games](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md)
+- [Setup](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md)
+- [Showcase demos](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SHOWCASE.md)
+- [Draft v0.0.1 release notes](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md)
+- [Accessibility](https://github.com/Jstar269/nakagawa-recomp/blob/main/ACCESSIBILITY.md)
+- [Getting help](https://github.com/Jstar269/nakagawa-recomp/blob/main/SUPPORT.md)
+
+### Under the hood
 
 - [Documentation index](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/README.md)
-- [Setup](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md)
-- [Playing your own games](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md)
-- [Showcase demos](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SHOWCASE.md)
-- [Compatibility](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/COMPATIBILITY.md)
+- [Architecture](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/ARCHITECTURE.md)
+- [Native player](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/NATIVE_PLAYER_ARCHITECTURE.md)
+- [Hardware oracle](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/HARDWARE_ORACLE.md)
 
 ### Project
 
 - [Repository](https://github.com/Jstar269/nakagawa-recomp)
 - [Open issues](https://github.com/Jstar269/nakagawa-recomp/issues)
-- [Contributing](https://github.com/Jstar269/nakagawa-recomp/blob/main/CONTRIBUTING.md)
 - [Security](https://github.com/Jstar269/nakagawa-recomp/blob/main/SECURITY.md)
+- [hst-decomp](https://github.com/Jstar269/hst-decomp)
