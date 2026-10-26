@@ -1,43 +1,168 @@
 # FAQ
 
-> Short answers. The linked maintained documents are authoritative.
+Short answers. The linked documents in the repository are the authority.
 
-## Is it an emulator?
+## The basics
 
-No. It is a static recompiler: the game's program code is translated ahead of time into C and compiled into a native Windows program, which runs on a native runtime that supplies the PSP's system services, audio and renderer.
+### Is it an emulator?
 
-## Does it include games, keys, firmware or fonts?
+No. It is a static recompiler. The game's program code is translated once, ahead of time, into C and compiled into a
+native Windows program. A built-in runtime then stands in for the PSP's system software, sound and graphics. See the
+[Glossary](Glossary) for the terms.
 
-No. The repository and the player ship no games, firmware, keys or Sony fonts, and nothing downloads game data. You supply your own files; [Playing your own games](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md) says what the player needs.
+### How is it different from PPSSPP?
 
-## Which games work?
+[PPSSPP](https://www.ppsspp.org/) is a mature emulator that runs a large part of the PSP library. Nakagawa takes a
+different route: it recompiles each game into a native program, much like a PC port. That route is newer, and today
+far fewer games work in Nakagawa. Some of Nakagawa's code is adapted from PPSSPP, with credit in
+[NOTICE.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/NOTICE.md).
 
-Compatibility is tracked per title in [COMPATIBILITY.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/COMPATIBILITY.md). The project makes no claim that a retail title plays out of the box from an ISO alone. *Hot Shots Tennis: Get a Grip* is the flagship target, and the [README](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md) also names a second title, PAC-MAN Championship Edition, which reaches its menu and plays a stage. Use the table in COMPATIBILITY.md for the current state of each title.
+### Can I download it?
 
-## Can I add my ISO and just play it?
+Not yet. The first release, v0.0.1, is being prepared, with no date set
+([#278](https://github.com/Jstar269/nakagawa-recomp/issues/278)). Until then you build the player from source:
+[Getting Started](Getting-Started).
 
-Not yet, end to end. Adding an ISO identifies the disc and shows what will and will not work. Building the package needs the developer toolchain, and most retail discs also need an unencrypted executable or your own local key file. One-click play from an ISO is in the works ([#308](https://github.com/Jstar269/nakagawa-recomp/issues/308)).
+### Which games work?
 
-## What platforms are supported?
+One game is far along, one plays a stage, and the rest are untested. The [Compatibility](Compatibility) page has
+the summary and
+[docs/COMPATIBILITY.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/COMPATIBILITY.md) the detail.
 
-Windows 11 x64 is the only supported player platform today ([Playing your own games](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md)). Linux, macOS and Android are roadmap items, tracked in open issues [#306](https://github.com/Jstar269/nakagawa-recomp/issues/306), [#329](https://github.com/Jstar269/nakagawa-recomp/issues/329) and [#360](https://github.com/Jstar269/nakagawa-recomp/issues/360), and described in [PROJECT_MODEL.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PROJECT_MODEL.md). [SETUP.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md) also documents a bounded headless Linux showcase route for the runtime. That route is not the player.
+### Can I just add my ISO and play?
 
-## What does "fails closed" mean?
+Not end to end yet. Adding an ISO identifies the game and shows what is ready and what is missing. You then supply
+decrypted files if the game needs them, press **BUILD PACKAGE** to recompile it on your PC, and press **Play**.
+Building needs a compiler toolchain, which the player can download after you agree. Even then, an untested game may
+stop at a named point. One-click play from an ISO with no developer tools is in the works
+([#308](https://github.com/Jstar269/nakagawa-recomp/issues/308)).
 
-When something is unsupported, missing or not yet implemented, the software stops at a named boundary and says so, instead of pretending it worked. A build or run can therefore stop early on purpose.
+## Your games and files
 
-## Is it affiliated with Sony?
+### Does it include games, keys, firmware or fonts?
 
-No. It is not affiliated with or endorsed by Sony Interactive Entertainment, Clap Hanz, or the upstream authors ([README](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md)).
+No. The repository and the player ship no games, firmware, keys or Sony fonts, and nothing downloads game data. You
+supply your own files, from your own copy of a game and your own PSP.
 
-## What license is it under?
+### Does Nakagawa decrypt games?
 
-GPL-3.0-or-later ([LICENSE](https://github.com/Jstar269/nakagawa-recomp/blob/main/LICENSE)). Some files keep GPL-2.0-or-later or their upstream terms, and [NOTICE.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/NOTICE.md) records the lineage.
+No. Public builds do not decrypt games, contain no keys, and never look for a key file. Most retail PSP discs carry
+an encrypted executable, so for those you supply decrypted files made from your own copy, in the per-game folder the
+player shows ([how](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md#supplying-unencrypted-files)).
+An encrypted file without a decrypted copy stops with a message that names it. This is not legal advice: laws on
+decrypting and copying games differ by country, so check the rules where you live.
 
-## Where is the live work?
+### Why does it need a compiler?
 
-In the [open issues](https://github.com/Jstar269/nakagawa-recomp/issues). Closed issues record what was established, with its limits. [ISSUES.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/ISSUES.md) is the status summary, and it deliberately carries no counts.
+Because the game's code is recompiled on your own PC. Nothing built from a game is ever distributed by the project,
+so the translation has to happen where the game is. The first build of a game takes several minutes. The planned
+v0.0.1 zip bundles the build tools, so a first build needs no download
+([#1285](https://github.com/Jstar269/nakagawa-recomp/issues/1285)).
 
-## How do I report a bug?
+### Where are my saves?
 
-Open an issue on the [issue tracker](https://github.com/Jstar269/nakagawa-recomp/issues). Do not attach game files, disc images, keys, decrypted modules, saves or local paths. Report security vulnerabilities privately, using the **Report a vulnerability** button on the [Security tab](https://github.com/Jstar269/nakagawa-recomp/security), and do not open a public issue for them ([SECURITY.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/SECURITY.md)).
+On your PC, one folder per game. On Windows that is normally `%LOCALAPPDATA%\Nakagawa\saves\<DISC_ID>`. The game's
+page in the player has an **Open save folder** button, and Settings shows the saves folder. Saves are ordinary
+files: back them up like any others.
+
+**Remove from library** keeps a game's saves unless you tick the box to delete them too. Removing the downloaded
+build tools never touches your games, saves or built packages.
+
+### Where does everything else go?
+
+In your user data folder, on Windows normally `%LOCALAPPDATA%\Nakagawa\data`: the library, the disc files the
+player copies, built packages, the folder for your decrypted files, imported fonts, and any build tools you let it
+download. Logs are in `%LOCALAPPDATA%\Nakagawa\logs`. For Hot Shots Tennis, the copied disc, the built game and its
+build cache take about 2.3 GB together
+([system requirements](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md#system-requirements)).
+Don't share these files: everything built from your game stays yours.
+
+## Privacy and the network
+
+### Does it go online?
+
+Not unless you agree. Nakagawa works offline by default, and a game never reaches the network. Today the only
+connection is the build-tool download: when a build needs tools you don't have, a consent card lists each one, and
+nothing is downloaded until you choose **DOWNLOAD**. It connects only to `www.python.org` and `repo.msys2.org`.
+There is no update check. Any future online feature will be opt-in and listed in
+[Network use](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md#network-use) first.
+
+### Does it collect data?
+
+No. There is no telemetry, no analytics and no crash upload. Nothing built from your game, and none of your files or
+saves, is uploaded or shared. If you report a bug, you choose what to attach.
+
+### Do games' online features work?
+
+No. Online and ad hoc (local wireless) play are not implemented; every network function refuses by name, with no
+fake connections ([#1139](https://github.com/Jstar269/nakagawa-recomp/issues/1139)).
+
+## Running it
+
+### Which platforms are supported?
+
+Windows 11 x64, with a Vulkan graphics card. Linux works as a development platform and player support is in progress
+([#306](https://github.com/Jstar269/nakagawa-recomp/issues/306)); macOS
+([#329](https://github.com/Jstar269/nakagawa-recomp/issues/329)) and Android
+([#360](https://github.com/Jstar269/nakagawa-recomp/issues/360)) are planned.
+
+### What PC do I need?
+
+8 GB of RAM (16 GB recommended), 5 GB of free disk space (10 GB on an SSD recommended) and a GPU with a current
+Vulkan driver. Building a game is the heavy part; playing needs far less.
+[System requirements](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md#system-requirements) has
+the measured numbers.
+
+### Windows warns that it protected my PC. Is that expected?
+
+For v0.0.1, yes: the first release is not code-signed, so SmartScreen may warn on first run. Check the download's
+checksum and build attestation first, as
+[Checking your download](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md#checking-your-download)
+explains. Signing is tracked in [#1284](https://github.com/Jstar269/nakagawa-recomp/issues/1284).
+
+### What does "stops at a named boundary" or "fails closed" mean?
+
+When something is unsupported, missing or not implemented yet, the software stops at that point and says what it
+is, instead of pretending it worked. A build or a run can therefore stop early on purpose, with a message that names
+the missing piece.
+
+### Is the player accessible?
+
+The launcher works with a controller, a keyboard or a mouse alone. It never uses colour alone to carry meaning, and
+nothing needs motion to be understood. [ACCESSIBILITY.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/ACCESSIBILITY.md) says what works,
+what doesn't, and how to report a barrier.
+
+## The project
+
+### Is it affiliated with Sony?
+
+No. It is an independent fan project, not affiliated with or endorsed by Sony Interactive Entertainment, Clap Hanz,
+any game publisher, or the upstream projects it builds on.
+
+### What licence is it under?
+
+GPL-3.0-or-later ([LICENSE](https://github.com/Jstar269/nakagawa-recomp/blob/main/LICENSE)). Some files keep
+GPL-2.0-or-later or their upstream terms; [NOTICE.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/NOTICE.md)
+and [CREDITS.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/CREDITS.md) record the lineage.
+
+### Is it made with AI?
+
+Yes. The maintainer directs AI coding agents, mainly Claude Code and Codex. Their output is treated as untrusted
+until a person understands and verifies it, it passes the same automatic checks as every other change, and every
+commit made with AI help says so. [Contributing](Contributing#ai-assisted-development) has the rules.
+
+### How do I report a bug?
+
+Search the [open issues](https://github.com/Jstar269/nakagawa-recomp/issues) first, then use the
+[bug report form](https://github.com/Jstar269/nakagawa-recomp/issues/new?template=bug_report.yml). Include the exact
+message and, after checking it holds nothing private, the log: build logs are in `%LOCALAPPDATA%\Nakagawa\data\logs`
+and the last game session's output is `%LOCALAPPDATA%\Nakagawa\logs\game-<DISC_ID>-last.txt`.
+
+Never attach game files, disc images, keys, decrypted modules or saves. Report security vulnerabilities privately with
+the **Report a vulnerability** button on the [Security tab](https://github.com/Jstar269/nakagawa-recomp/security), as
+[SECURITY.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/SECURITY.md) describes.
+
+### Where can I ask a question?
+
+[Getting help](https://github.com/Jstar269/nakagawa-recomp/blob/main/SUPPORT.md) lists where each kind of question
+goes. There is no chat server, forum or support email; a question other people will have too is welcome as an issue.

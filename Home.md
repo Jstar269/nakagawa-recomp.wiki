@@ -4,28 +4,69 @@
   <img src="https://raw.githubusercontent.com/Jstar269/nakagawa-recomp/main/docs/images/brand/nakagawa-mark-light.svg" width="96" height="96" alt="Nakagawa mark">
 </p>
 
-> This wiki is a set of pointers. The maintained documents in the repository are authoritative; if this page and a maintained document disagree, the document wins. Refreshed 2026-10-21.
-
 **Your PSP games, recompiled into native Windows programs.**
 
-Nakagawa Recomp is a static recompiler and native runtime for PSP games. The game's MIPS code is translated ahead of time into C and compiled into a real Windows program, and a native runtime supplies the PSP's system services, audio and an SDL3 + Vulkan renderer. When something is not supported yet, it stops at a named boundary with a plain message and never fakes success. The project ships no games, firmware, keys or Sony fonts, and nothing downloads game data: you bring your own.
+Welcome. This wiki is the front door to Nakagawa Recomp: what it is, where it stands, and where to go next. The
+documents in the repository hold the details. If this wiki and a document disagree, the document wins. Last
+refreshed 2026-10-26.
 
-Part of the Nakagawa family, with [hst-decomp](https://github.com/Jstar269/hst-decomp), the matching decompilation of *Hot Shots Tennis: Get a Grip*.
+## What it is
 
-## Start here
+Nakagawa Recomp turns a PSP game's program code into a real Windows program, much like a PC port. It is not an
+emulator. An emulator pretends to be a PSP while the game runs; here the game's own code is translated once, ahead
+of time, into C and compiled into a program your PC runs directly. A built-in runtime stands in for the PSP's system
+software, sound and graphics (SDL3 and Vulkan).
 
-- [Getting Started](Getting-Started): the newcomer path, step by step, with links to the maintained setup and game guides.
-- [FAQ](FAQ): short answers on emulation, bundled content, supported games and platforms, and bug reports.
-- [Graphics and Display](Graphics-and-Display) and [Audio and Media](Audio-and-Media): pointers into the maintained docs for those subsystems.
+The same approach is behind [Zelda 64: Recompiled](https://github.com/Zelda64Recomp/Zelda64Recomp) and
+[Unleashed Recompiled](https://github.com/hedge-dev/UnleashedRecomp). Nakagawa brings it to the PlayStation Portable.
 
-## Maintained docs
+**You bring your own game.** The project ships no games, firmware, keys or system fonts, never downloads game data,
+and does not decrypt games.
 
-- [README](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md): what the project is, and the quick start.
-- [Documentation index](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/README.md): every maintained guide, organized by task.
-- [Setup](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md) and [Playing your own games](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md).
-- [Showcase demos](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SHOWCASE.md): two project-written demos that run without any game.
-- [Compatibility](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/COMPATIBILITY.md) and [Project model and roadmap](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PROJECT_MODEL.md).
-- [Architecture](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/ARCHITECTURE.md): how the pipeline and runtime fit together.
-- [Status summary](https://github.com/Jstar269/nakagawa-recomp/blob/main/ISSUES.md) and [open issues](https://github.com/Jstar269/nakagawa-recomp/issues): the live work.
-- [Draft v0.0.1 release notes](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md) (status: draft).
-- [Contributing](https://github.com/Jstar269/nakagawa-recomp/blob/main/CONTRIBUTING.md) and [Security](https://github.com/Jstar269/nakagawa-recomp/blob/main/SECURITY.md).
+## Where it stands today
+
+- **There is no download yet.** The first release, v0.0.1, is being prepared, with no date set
+  ([#278](https://github.com/Jstar269/nakagawa-recomp/issues/278)). Until then you build the player from source:
+  [Getting Started](Getting-Started) walks you through it.
+- **One game is far along.** *Hot Shots Tennis: Get a Grip* is the game the project is built around. On the
+  maintainer's own setup it plays matches with sound, though not yet at full speed
+  ([#1296](https://github.com/Jstar269/nakagawa-recomp/issues/1296)). In the public player it starts, then stops
+  at a named point that isn't supported yet.
+- **A second game plays a stage.** PAC-MAN Championship Edition reaches its menu and plays a stage through general
+  fixes, with no game-specific code. Next is a full play, save, close and resume
+  ([#1126](https://github.com/Jstar269/nakagawa-recomp/issues/1126)).
+- **Every other game is unknown.** It imports as Experimental or Untested, and the player names what is missing.
+- **Windows 11 x64 only**, for now. Linux, macOS and Android are planned.
+- **It tells you what it can't do.** When something isn't supported, the player stops and names the missing piece
+  in a plain message. It never pretends something worked.
+
+The details are on the [Compatibility](Compatibility) and [Roadmap](Roadmap) pages.
+
+## Quick links
+
+| I want to | Go to |
+| --- | --- |
+| Try it with a game I own | [Getting Started](Getting-Started) |
+| Know whether a game works | [Compatibility](Compatibility) |
+| Get a short answer | [FAQ](FAQ) |
+| See what is next, and what just landed | [Roadmap](Roadmap) |
+| Look up a word like AOT, HLE or NID | [Glossary](Glossary) |
+| Help out, with or without AI tools | [Contributing](Contributing) |
+| Read the full documentation | [Documentation index](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/README.md) |
+| Ask a question or report a bug | [Getting help](https://github.com/Jstar269/nakagawa-recomp/blob/main/SUPPORT.md) |
+| Report a security problem | [SECURITY.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/SECURITY.md), privately, never in a public issue |
+
+## The Nakagawa family
+
+Nakagawa Recomp is part of the Nakagawa family, with [hst-decomp](https://github.com/Jstar269/hst-decomp), the
+matching decompilation of *Hot Shots Tennis: Get a Grip*. They are separate projects: hst-decomp rebuilds the game's
+source code, while Nakagawa Recomp is a general recompiler and runtime. hst-decomp's sources are never copied into
+Nakagawa Recomp.
+
+## Legal
+
+Nakagawa Recomp is an independent fan project. It is not affiliated with or endorsed by Sony Interactive
+Entertainment, Clap Hanz, or any game publisher. PlayStation and PSP are trademarks of Sony Interactive Entertainment
+Inc., and game titles are trademarks of their owners. The code is licensed GPL-3.0-or-later; the
+[README](https://github.com/Jstar269/nakagawa-recomp/blob/main/README.md#license-and-lineage) has the licence and
+lineage.
