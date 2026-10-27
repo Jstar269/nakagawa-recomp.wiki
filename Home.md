@@ -50,6 +50,7 @@ The details are on the [Compatibility](Compatibility) and [Roadmap](Roadmap) pag
 
 | I want to | Go to |
 | --- | --- |
+| Get the short tour | [The project website](https://jstar269.github.io/nakagawa-recomp/) |
 | Try it with a game I own | [Getting Started](Getting-Started) |
 | Know whether a game works | [Compatibility](Compatibility) |
 | Get a short answer | [FAQ](FAQ) |
