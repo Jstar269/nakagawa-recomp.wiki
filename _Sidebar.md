@@ -27,6 +27,7 @@
 ### Project
 
 - [Repository](https://github.com/Jstar269/nakagawa-recomp)
+- [Discussions](https://github.com/Jstar269/nakagawa-recomp/discussions)
 - [Open issues](https://github.com/Jstar269/nakagawa-recomp/issues)
 - [Security](https://github.com/Jstar269/nakagawa-recomp/blob/main/SECURITY.md)
 - [hst-decomp](https://github.com/Jstar269/hst-decomp)

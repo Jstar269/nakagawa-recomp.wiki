@@ -57,7 +57,8 @@ The details are on the [Compatibility](Compatibility) and [Roadmap](Roadmap) pag
 | Look up a word like AOT, HLE or NID | [Glossary](Glossary) |
 | Help out, with or without AI tools | [Contributing](Contributing) |
 | Read the full documentation | [Documentation index](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/README.md) |
-| Ask a question or report a bug | [Getting help](https://github.com/Jstar269/nakagawa-recomp/blob/main/SUPPORT.md) |
+| Ask a question, share a screenshot or say how a game runs | [Discussions](https://github.com/Jstar269/nakagawa-recomp/discussions) |
+| Report a bug | [Getting help](https://github.com/Jstar269/nakagawa-recomp/blob/main/SUPPORT.md) |
 | Report a security problem | [SECURITY.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/SECURITY.md), privately, never in a public issue |
 
 ## The Nakagawa family
