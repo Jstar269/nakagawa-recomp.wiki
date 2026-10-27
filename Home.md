@@ -29,9 +29,10 @@ and does not decrypt games.
   ([#278](https://github.com/Jstar269/nakagawa-recomp/issues/278)). Until then you build the player from source:
   [Getting Started](Getting-Started) walks you through it.
 - **One game is far along.** *Hot Shots Tennis: Get a Grip* is the game the project is built around. On the
-  maintainer's own setup it plays matches with sound, though not yet at full speed
-  ([#1296](https://github.com/Jstar269/nakagawa-recomp/issues/1296)). In the public player it starts, then stops
-  at a named point that isn't supported yet.
+  maintainer's own copy it plays full matches and Story Mode, and the player rates it *Playable*, though not yet at
+  full speed: sound drops out ([#1296](https://github.com/Jstar269/nakagawa-recomp/issues/1296)) and movies show black
+  ([#1049](https://github.com/Jstar269/nakagawa-recomp/issues/1049)). Setting it up takes decrypted files from your own copy
+  and a title manifest that the project does not publish, so most people can't run it yet.
 - **A second game plays a stage.** PAC-MAN Championship Edition reaches its menu and plays a stage through general
   fixes, with no game-specific code. Next is a full play, save, close and resume
   ([#1126](https://github.com/Jstar269/nakagawa-recomp/issues/1126)).

@@ -19,15 +19,15 @@ The player shows each game's **tier** on its page, with a sentence on what to ex
 | Untested | no tier | No record at all. |
 
 A game whose own run was recorded in the player carries that run's tier instead, which is why the player can show a
-higher tier than the status word. The **EXPERIMENTAL** badge on an imported disc only says that compatibility is
-unknown. The [status words](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/COMPATIBILITY.md#status-words)
+higher tier than the status word. Hot Shots Tennis is one: its row below shows its tier. The **EXPERIMENTAL** badge
+on an imported disc only says that compatibility is unknown. The [status words](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/COMPATIBILITY.md#status-words)
 section has the exact rules.
 
 ## Games
 
 | Game | Status | In plain words |
 | --- | --- | --- |
-| *Hot Shots Tennis: Get a Grip* | Boots to a named boundary | The game the project is built around. With your own decrypted files, the public player starts it and then stops at a named point that isn't supported yet. On the maintainer's own setup it plays matches with sound, though not yet at full speed ([#1296](https://github.com/Jstar269/nakagawa-recomp/issues/1296)). |
+| *Hot Shots Tennis: Get a Grip* | Playable | The game the project is built around. On the maintainer's own copy it plays full matches and Story Mode, though not yet at full speed: sound drops out ([#1296](https://github.com/Jstar269/nakagawa-recomp/issues/1296)) and movies show black ([#1049](https://github.com/Jstar269/nakagawa-recomp/issues/1049)). It needs decrypted files from your own copy and a title manifest that the project does not publish, so most people can't run it yet. |
 | PAC-MAN Championship Edition | Partially works | Reaches its menu and plays a stage on the maintainer's copy, through general fixes with no game-specific code. Not the whole game; the next goal is a full save, close and resume ([#1126](https://github.com/Jstar269/nakagawa-recomp/issues/1126)). |
 | The two showcase demos | Partially works | Small PSP programs the project wrote (a 3D scene and Breakout). They build and run without any game files. |
 | Any other PSP game | Experimental or Untested | Imports with the **EXPERIMENTAL** badge. **BUILD PACKAGE** can build it, and the build report names what is still missing. Play stays off until a valid package exists. |

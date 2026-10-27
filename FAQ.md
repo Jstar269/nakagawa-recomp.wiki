@@ -165,4 +165,6 @@ the **Report a vulnerability** button on the [Security tab](https://github.com/J
 ### Where can I ask a question?
 
 [Getting help](https://github.com/Jstar269/nakagawa-recomp/blob/main/SUPPORT.md) lists where each kind of question
-goes. There is no chat server, forum or support email; a question other people will have too is welcome as an issue.
+goes. Ask in the
+[Help category of Discussions](https://github.com/Jstar269/nakagawa-recomp/discussions/categories/help); there is no chat
+server or support email.

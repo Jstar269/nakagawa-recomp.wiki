@@ -50,7 +50,8 @@ you agree to it.
 
 ## 3. Add your game
 
-Drag your `.iso` onto the player window, or choose **START SETUP WIZARD** (later **ADD ANOTHER ISO**).
+Drag your `.iso` onto the player window, or choose **START SETUP WIZARD**. Later games go in through the
+**Add a disc image you own** tile in the library.
 
 The player reads the disc's own `PARAM.SFO` to find the title and disc ID, then shows the game's page: a checklist of
 what is ready and what is missing, and a short **What to expect** note with a tier such as *Playable* or
