@@ -5,8 +5,9 @@ A player's path from nothing to a game running in Nakagawa. Each step links to t
 authority.
 
 > [!IMPORTANT]
-> Nakagawa Recomp is early, experimental software. There is no release to download yet, so today you build the
-> player yourself, and most games are untested. Read [What to expect](#what-to-expect) before you start.
+> Nakagawa Recomp is early, experimental software, and most games are untested. The first preview, v0.0.1, is out:
+> [download it](https://github.com/Jstar269/nakagawa-recomp/releases/tag/v0.0.1), or build the player yourself as below. Read [What to expect](#what-to-expect) before you
+> start.
 
 ## What you need
 
@@ -34,9 +35,9 @@ authority.
 If the build fails, [Windows host pitfalls](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md#windows-host-pitfalls)
 covers the common causes.
 
-**When v0.0.1 is out:** you will download a zip, check it, unzip it and run `nakagawa_player.exe`. The first release
-is not code-signed, so Windows SmartScreen may warn; the
-[draft release notes](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md#checking-your-download)
+**From the v0.0.1 release:** download the zip from the [release page](https://github.com/Jstar269/nakagawa-recomp/releases/tag/v0.0.1), check it, unzip it and run
+`nakagawa_player.exe`. The first release is not code-signed, so Windows SmartScreen may warn; the
+[release notes](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md#checking-your-download)
 explain how to check the download first.
 
 ## 2. First run: the setup wizard

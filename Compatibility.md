@@ -57,4 +57,4 @@ What the runtime can do today, in short. Each area links to where its work is tr
 | Platforms | Partially works | Windows 11 x64. Linux is in progress; macOS and Android are planned. | [#306](https://github.com/Jstar269/nakagawa-recomp/issues/306), [#329](https://github.com/Jstar269/nakagawa-recomp/issues/329), [#360](https://github.com/Jstar269/nakagawa-recomp/issues/360) |
 
 For known problems in the first release, see the **Known issues** in the
-[draft v0.0.1 release notes](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md#known-issues).
+[v0.0.1 release notes](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md#known-issues).

@@ -6,20 +6,13 @@ Where the project is heading, in plain words. No dates are promised. The live pr
 [PROJECT_MODEL.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PROJECT_MODEL.md#roadmap-next-12-months).
 Last refreshed 2026-10-26.
 
-## Now: the first release, v0.0.1
+## Out now: the first preview, v0.0.1
 
-v0.0.1 is the first public Windows build: the player, **BUILD PACKAGE**, the showcase demos, and honest messages
-for everything that isn't supported yet. What still stands between today and the release:
+[v0.0.1](https://github.com/Jstar269/nakagawa-recomp/releases/tag/v0.0.1) is the first public Windows build: the player, **BUILD PACKAGE**, the showcase demos, and honest
+messages for everything that isn't supported yet.
 
-- **Release qualification** ([#278](https://github.com/Jstar269/nakagawa-recomp/issues/278)): the checklist run
-  against the exact release candidate. Tagging and publishing the release are done by the maintainer alone.
-- **Build tools inside the zip** ([#1285](https://github.com/Jstar269/nakagawa-recomp/issues/1285)): the release zip
-  carries the pinned build tools, so the first build needs no download and works fully offline.
-- **Release metadata at the candidate**: the remaining items in the
-  [v0.0.1 milestone](https://github.com/Jstar269/nakagawa-recomp/milestone/1).
-
-The [draft release notes](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md) say
-what v0.0.1 is and isn't. v0.0.1 will not be code-signed; it ships with a checksum and build attestations instead,
+The [release notes](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md) say
+what v0.0.1 is and isn't. v0.0.1 is not code-signed; it ships with a checksum and build attestations instead,
 and signing is tracked in [#1284](https://github.com/Jstar269/nakagawa-recomp/issues/1284).
 
 ## Next: make games genuinely playable

@@ -13,7 +13,8 @@
 - [Playing your own games](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md)
 - [Setup](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md)
 - [Showcase demos](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SHOWCASE.md)
-- [Draft v0.0.1 release notes](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md)
+- [Download v0.0.1](https://github.com/Jstar269/nakagawa-recomp/releases/tag/v0.0.1)
+- [v0.0.1 release notes](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md)
 - [Accessibility](https://github.com/Jstar269/nakagawa-recomp/blob/main/ACCESSIBILITY.md)
 - [Getting help](https://github.com/Jstar269/nakagawa-recomp/blob/main/SUPPORT.md)
 

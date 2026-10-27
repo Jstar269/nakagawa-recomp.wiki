@@ -29,9 +29,8 @@ touches PSP firmware.
 
 ## Where it stands today
 
-- **There is no download yet.** The first release, v0.0.1, is being prepared, with no date set
-  ([#278](https://github.com/Jstar269/nakagawa-recomp/issues/278)). Until then you build the player from source:
-  [Getting Started](Getting-Started) walks you through it.
+- **The first preview, v0.0.1, is out** for Windows 11: [download it from the release page](https://github.com/Jstar269/nakagawa-recomp/releases/tag/v0.0.1). It is early,
+  so read its [release notes](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md) first; [Getting Started](Getting-Started) walks you through it.
 - **One game is far along.** *Hot Shots Tennis: Get a Grip* is the game the project is built around. On the
   maintainer's own copy it plays full matches and Story Mode, and the player rates it *Playable*, though not yet at
   full speed: sound drops out ([#1296](https://github.com/Jstar269/nakagawa-recomp/issues/1296)) and movies show black

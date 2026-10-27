@@ -19,9 +19,9 @@ far fewer games work in Nakagawa. Some of Nakagawa's code is adapted from PPSSPP
 
 ### Can I download it?
 
-Not yet. The first release, v0.0.1, is being prepared, with no date set
-([#278](https://github.com/Jstar269/nakagawa-recomp/issues/278)). Until then you build the player from source:
-[Getting Started](Getting-Started).
+Yes. The first preview, v0.0.1, is on the [release page](https://github.com/Jstar269/nakagawa-recomp/releases/tag/v0.0.1): a zip for Windows 11 (64-bit) with its SHA-256
+checksum. It is early, so read the [release notes](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md) for what works and what doesn't yet.
+[Getting Started](Getting-Started) walks you through the first run.
 
 ### Which games work?
 
@@ -57,7 +57,7 @@ advice: laws on decrypting and copying games differ by country, so check the rul
 ### Why does it need a compiler?
 
 Because the game's code is recompiled on your own PC. Nothing built from a game is ever distributed by the project,
-so the translation has to happen where the game is. The first build of a game takes several minutes. The planned
+so the translation has to happen where the game is. The first build of a game takes several minutes. The
 v0.0.1 zip bundles the build tools, so a first build needs no download
 ([#1285](https://github.com/Jstar269/nakagawa-recomp/issues/1285)).
 
