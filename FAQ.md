@@ -31,26 +31,28 @@ the summary and
 
 ### Can I just add my ISO and play?
 
-Not end to end yet. Adding an ISO identifies the game and shows what is ready and what is missing. You then supply
-decrypted files if the game needs them, press **BUILD PACKAGE** to recompile it on your PC, and press **Play**.
+Not end to end yet. Adding an ISO identifies the game, decrypts its code on your PC if it is encrypted, and shows
+what is ready and what is missing. You then press **BUILD PACKAGE** to recompile it on your PC, and press **Play**.
 Building needs a compiler toolchain, which the player can download after you agree. Even then, an untested game may
 stop at a named point. One-click play from an ISO with no developer tools is in the works
 ([#308](https://github.com/Jstar269/nakagawa-recomp/issues/308)).
 
 ## Your games and files
 
-### Does it include games, keys, firmware or fonts?
+### Does it include games, firmware or fonts?
 
-No. The repository and the player ship no games, firmware, keys or Sony fonts, and nothing downloads game data. You
-supply your own files, from your own copy of a game and your own PSP.
+No. The repository and the player ship no games, firmware or Sony fonts, and nothing downloads game data. You supply
+your own copy of a game, and optionally fonts from your own PSP. To read encrypted discs, the player carries the
+public game key tables that PPSSPP also ships.
 
 ### Does Nakagawa decrypt games?
 
-No. Public builds do not decrypt games, contain no keys, and never look for a key file. Most retail PSP discs carry
-an encrypted executable, so for those you supply decrypted files made from your own copy, in the per-game folder the
-player shows ([how](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md#supplying-unencrypted-files)).
-An encrypted file without a decrypted copy stops with a message that names it. This is not legal advice: laws on
-decrypting and copying games differ by country, so check the rules where you live.
+Your own disc images, yes, on your PC. Most retail PSP discs carry an encrypted executable. When the player checks a
+disc you added, it decrypts those files locally the way PPSSPP does, with the same public game key tables. Nothing
+is downloaded or uploaded, and PSP firmware is never decrypted. PlayStation Store downloads (`EBOOT.PBP`) and
+PGD-protected data aren't decrypted yet. A file it can't decrypt stops with a message that names it, and you can put
+a decrypted copy from your own game in the per-game folder the player shows ([how](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md#supplying-unencrypted-files)). This is not legal
+advice: laws on decrypting and copying games differ by country, so check the rules where you live.
 
 ### Why does it need a compiler?
 

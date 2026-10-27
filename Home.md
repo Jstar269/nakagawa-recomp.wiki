@@ -23,8 +23,9 @@ software, sound and graphics (SDL3 and Vulkan).
 The same approach is behind [Zelda 64: Recompiled](https://github.com/Zelda64Recomp/Zelda64Recomp) and
 [Unleashed Recompiled](https://github.com/hedge-dev/UnleashedRecomp). Nakagawa brings it to the PlayStation Portable.
 
-**You bring your own game.** The project ships no games, firmware, keys or system fonts, never downloads game data,
-and does not decrypt games.
+**You bring your own game.** Use a disc image of a game you own: Nakagawa reads it on your PC, decrypting its code
+there the way PPSSPP does, and never downloads games. The project ships no games, firmware or system fonts and never
+touches PSP firmware.
 
 ## Where it stands today
 
@@ -34,7 +35,7 @@ and does not decrypt games.
 - **One game is far along.** *Hot Shots Tennis: Get a Grip* is the game the project is built around. On the
   maintainer's own copy it plays full matches and Story Mode, and the player rates it *Playable*, though not yet at
   full speed: sound drops out ([#1296](https://github.com/Jstar269/nakagawa-recomp/issues/1296)) and movies show black
-  ([#1049](https://github.com/Jstar269/nakagawa-recomp/issues/1049)). Setting it up takes decrypted files from your own copy
+  ([#1049](https://github.com/Jstar269/nakagawa-recomp/issues/1049)). Setting it up takes your own disc image
   and a title manifest that the project does not publish, so most people can't run it yet.
 - **A second game plays a stage.** PAC-MAN Championship Edition reaches its menu and plays a stage through general
   fixes, with no game-specific code. Next is a full play, save, close and resume

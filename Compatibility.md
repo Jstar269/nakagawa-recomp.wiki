@@ -27,7 +27,7 @@ section has the exact rules.
 
 | Game | Status | In plain words |
 | --- | --- | --- |
-| *Hot Shots Tennis: Get a Grip* | Playable | The game the project is built around. On the maintainer's own copy it plays full matches and Story Mode, though not yet at full speed: sound drops out ([#1296](https://github.com/Jstar269/nakagawa-recomp/issues/1296)) and movies show black ([#1049](https://github.com/Jstar269/nakagawa-recomp/issues/1049)). It needs decrypted files from your own copy and a title manifest that the project does not publish, so most people can't run it yet. |
+| *Hot Shots Tennis: Get a Grip* | Playable | The game the project is built around. On the maintainer's own copy it plays full matches and Story Mode, though not yet at full speed: sound drops out ([#1296](https://github.com/Jstar269/nakagawa-recomp/issues/1296)) and movies show black ([#1049](https://github.com/Jstar269/nakagawa-recomp/issues/1049)). It needs your own disc image and a title manifest that the project does not publish, so most people can't run it yet. |
 | PAC-MAN Championship Edition | Partially works | Reaches its menu and plays a stage on the maintainer's copy, through general fixes with no game-specific code. Not the whole game; the next goal is a full save, close and resume ([#1126](https://github.com/Jstar269/nakagawa-recomp/issues/1126)). |
 | The two showcase demos | Partially works | Small PSP programs the project wrote (a 3D scene and Breakout). They build and run without any game files. |
 | Any other PSP game | Experimental or Untested | Imports with the **EXPERIMENTAL** badge. **BUILD PACKAGE** can build it, and the build report names what is still missing. Play stays off until a valid package exists. |
@@ -52,7 +52,7 @@ What the runtime can do today, in short. Each area links to where its work is tr
 | Vector unit (VFPU) | Partially works | Arithmetic, transforms and trigonometry, with results measured on a real PSP. Coverage for more games is in the works. | [#326](https://github.com/Jstar269/nakagawa-recomp/issues/326) |
 | Threads | Works | Threads, semaphores, mutexes, event flags, message boxes and vblank wake-ups. | |
 | Discs and files | Partially works | Reads the ISO itself and serves game data straight from archives on the disc. | |
-| Encrypted games | Not supported | Nakagawa does not decrypt games. It uses decrypted files from your own copy, and refuses an encrypted file by name. | [#308](https://github.com/Jstar269/nakagawa-recomp/issues/308) |
+| Encrypted games | Partially works | Disc images: the player decrypts the game's encrypted program files from your own disc on your PC, with the public game key tables PPSSPP ships ([#295](https://github.com/Jstar269/nakagawa-recomp/issues/295)). A file it can't decrypt stops with a named reason, and a plain copy you supply is used instead. PlayStation Store downloads (`EBOOT.PBP`) and PGD-protected data are not decrypted yet. Firmware is never decrypted. | [#308](https://github.com/Jstar269/nakagawa-recomp/issues/308) |
 | Building and launching | Partially works | **BUILD PACKAGE**, then **Play**, all inside the player. One-click play from an ISO with no developer tools is in the works. | [#308](https://github.com/Jstar269/nakagawa-recomp/issues/308) |
 | Platforms | Partially works | Windows 11 x64. Linux is in progress; macOS and Android are planned. | [#306](https://github.com/Jstar269/nakagawa-recomp/issues/306), [#329](https://github.com/Jstar269/nakagawa-recomp/issues/329), [#360](https://github.com/Jstar269/nakagawa-recomp/issues/360) |
 

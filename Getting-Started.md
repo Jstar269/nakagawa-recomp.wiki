@@ -17,8 +17,8 @@ authority.
   has the measured numbers.
 - **Your own copy of the game**, as an uncompressed standard `.iso` disc image. Nakagawa never downloads games, and
   whether you may make an image depends on where you live and the terms you accepted.
-- **Decrypted files from your own copy, for most retail games.** Most retail PSP discs carry an encrypted
-  executable. Nakagawa does not decrypt games; it uses decrypted files you supply
+- **Nothing else, for most retail games.** Most retail PSP discs carry an encrypted executable; the player decrypts
+  it from your own disc on your PC. Only a file it can't decrypt needs a copy from you
   ([step 4](#4-supply-decrypted-files-if-the-game-needs-them)).
 - **Optional: your PSP's system fonts.** In-game text uses the project's own open fonts. For the PSP's original
   typography, copy the font files from your own PSP and import them ([step 6](#6-optional-import-your-psps-fonts)).
@@ -60,8 +60,9 @@ what is ready and what is missing, and a short **What to expect** note with a ti
 
 ## 4. Supply decrypted files, if the game needs them
 
-If the game's executable is encrypted, the game page says so and names the folder where the player looks for your
-files. On Windows it is normally:
+When the player checks your disc, it decrypts the game's encrypted executable and modules on your PC, the way PPSSPP
+does, and puts them in the game's folder. You only need this step when a file can't be decrypted: the game page then
+names the file, the reason, and the folder where the player looks for your copy. On Windows it is normally:
 
 ```text
 %LOCALAPPDATA%\Nakagawa\data\titles\<DISC_ID>\decrypted\
@@ -69,7 +70,7 @@ files. On Windows it is normally:
 └── <module>.prx     (only modules the player or the build says are needed)
 ```
 
-Nakagawa contains no keys and never looks for a key file. The player picks the folder up the next time it checks
+Nakagawa never reads a key file and never decrypts PSP firmware. The player picks the folder up the next time it checks
 the game. [Supplying unencrypted files](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md#supplying-unencrypted-files)
 has the details and the messages you may see. Laws on decrypting and copying games differ by country; check yours.
 

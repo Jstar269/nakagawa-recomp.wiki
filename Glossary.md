@@ -54,7 +54,8 @@ term has a document of its own, the entry links to it.
   supports to an implementation and refuses any other one by name.
 
 - **EBOOT.BIN, EBOOT.elf**: `EBOOT.BIN` is a game's main executable on the disc, usually encrypted on retail discs.
-  `EBOOT.elf` is the decrypted copy you make from your own game and place in the per-game folder the player names.
+  `EBOOT.elf` is its decrypted copy, which the player makes from your own disc in the per-game folder (or which you
+  place there when a file can't be decrypted).
 
 - **PARAM.SFO**: A small file on every PSP disc with the game's title, disc ID and version. The player reads it to
   identify a disc.

@@ -81,6 +81,12 @@ and what has been measured on hardware so far in
 The project does not intend to bundle games, firmware, keys or fonts, to download game data, or to help anyone get
 games they don't own.
 
+## Recently landed (2026-10-27)
+
+- **Encrypted discs**: the player decrypts your own UMD disc image on your PC with the public game key tables
+  PPSSPP ships; firmware is never touched, and PlayStation Store downloads come later
+  ([#1494](https://github.com/Jstar269/nakagawa-recomp/pull/1494)). This reverses the earlier removal noted below.
+
 ## Recently landed (2026-10-19 to 2026-10-26)
 
 A selection of what reached `main` in that week, for players:
