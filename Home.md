@@ -1,7 +1,10 @@
 # Nakagawa Recomp
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Jstar269/nakagawa-recomp/main/docs/images/brand/nakagawa-mark-light.svg" width="96" height="96" alt="Nakagawa mark">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jstar269/nakagawa-recomp/main/docs/images/brand/nakagawa-mark-dark.svg">
+    <img src="https://raw.githubusercontent.com/Jstar269/nakagawa-recomp/main/docs/images/brand/nakagawa-mark-light.svg" width="96" height="96" alt="Nakagawa mark">
+  </picture>
 </p>
 
 **Your PSP games, recompiled into native Windows programs.**
