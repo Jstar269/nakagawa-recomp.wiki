@@ -25,17 +25,16 @@ checksum. It is early, so read the [release notes](https://github.com/Jstar269/n
 
 ### Which games work?
 
-One game is far along, one plays a stage, and the rest are untested. The [Compatibility](Compatibility) page has
-the summary and
-[docs/COMPATIBILITY.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/COMPATIBILITY.md) the detail.
+One game is far along, one plays a stage with full save/load, and the rest are untested. The [Compatibility](Compatibility) page has
+the summary and [docs/COMPATIBILITY.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/COMPATIBILITY.md) the detail.
 
 ### Can I just add my ISO and play?
 
-Not end to end yet. Adding an ISO identifies the game, decrypts its code on your PC if it is encrypted, and shows
-what is ready and what is missing. You then press **BUILD PACKAGE** to recompile it on your PC, and press **Play**.
-Building needs a compiler toolchain, which the player can download after you agree. Even then, an untested game may
-stop at a named point. One-click play from an ISO with no developer tools is in the works
-([#308](https://github.com/Jstar269/nakagawa-recomp/issues/308)).
+Not end to end yet. Adding an image (`.iso`, `.cso`, `.zso`, `.chd`, or PSN UMD `EBOOT.PBP`) identifies the game, decrypts
+its code on your PC if it is encrypted, and shows what is ready and what is missing. You then press **BUILD PACKAGE** to
+recompile it on your PC, and press **Play**. The v0.0.1 release zip bundles the build tools, so a first build needs no
+download. Even then, an untested game may stop at a named point. One-click play from an ISO with no developer tools is
+in the works ([#308](https://github.com/Jstar269/nakagawa-recomp/issues/308)).
 
 ## Your games and files
 
@@ -48,11 +47,12 @@ public game key tables that PPSSPP also ships.
 ### Does Nakagawa decrypt games?
 
 Your own disc images, yes, on your PC. Most retail PSP discs carry an encrypted executable. When the player checks a
-disc you added, it decrypts those files locally the way PPSSPP does, with the same public game key tables. Nothing
-is downloaded or uploaded, and PSP firmware is never decrypted. PlayStation Store downloads (`EBOOT.PBP`) and
-PGD-protected data aren't decrypted yet. A file it can't decrypt stops with a message that names it, and you can put
-a decrypted copy from your own game in the per-game folder the player shows ([how](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md#supplying-unencrypted-files)). This is not legal
-advice: laws on decrypting and copying games differ by country, so check the rules where you live.
+disc you added, it decrypts those files locally the way PPSSPP does, with the same public game key tables. PSN releases
+of UMD games (`EBOOT.PBP` containing an NPUMDIMG disc image) are converted and decrypted locally the same way. Nothing
+is downloaded or uploaded, and PSP firmware is never decrypted. Other PSN (NPDRM) packages and PGD-protected data aren't
+decrypted yet. A file it can't decrypt stops with a message that names it, and you can put a decrypted copy from your
+own game in the per-game folder the player shows ([how](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/YOUR_OWN_GAMES.md#supplying-unencrypted-files)).
+This is not legal advice: laws on decrypting and copying games differ by country, so check the rules where you live.
 
 ### Why does it need a compiler?
 
@@ -64,8 +64,8 @@ v0.0.1 zip bundles the build tools, so a first build needs no download
 ### Where are my saves?
 
 On your PC, one folder per game. On Windows that is normally `%LOCALAPPDATA%\Nakagawa\saves\<DISC_ID>`. The game's
-page in the player has an **Open save folder** button, and Settings shows the saves folder. Saves are ordinary
-files: back them up like any others.
+page in the player has an **Open save folder** button, and Settings shows the saves folder. Saves use atomic staged
+writes so a failed save never destroys earlier data. Saves are ordinary files: back them up like any others.
 
 **Remove from library** keeps a game's saves unless you tick the box to delete them too. Removing the downloaded
 build tools never touches your games, saves or built packages.
@@ -83,11 +83,20 @@ Don't share these files: everything built from your game stays yours.
 
 ### Does it go online?
 
-Not unless you agree. Nakagawa works offline by default, and a game never reaches the network. Today the only
-connection is the build-tool download: when a build needs tools you don't have, a consent card lists each one, and
-nothing is downloaded until you choose **DOWNLOAD**. It connects only to `www.python.org` and `repo.msys2.org`.
-There is no update check. Any future online feature will be opt-in and listed in
-[Network use](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md#network-use) first.
+Not unless you agree. Nakagawa works offline by default, and a game never reaches the network.
+
+You can check for player updates anytime in **Settings > Updates**: selecting **CHECK FOR UPDATES** asks GitHub's
+public Releases API anonymously for newer releases, and an optional **Check at start** switch checks once on start
+(off by default). Downloaded release archives verify a cryptographic signature and SHA-256 before unpacking.
+
+The setup wizard also asks about an optional **Online mode** (off by default) that connects only to
+`nakagawa.jaycast.net` for news and user-initiated problem reports.
+
+When a build needs tools you don't have, a consent card lists each one, and nothing is downloaded until you choose
+**DOWNLOAD** (connecting only to `www.python.org` and `repo.msys2.org`).
+
+Games themselves never reach the network. See
+[Network use](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SETUP.md#network-use).
 
 ### Does it collect data?
 
