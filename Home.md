@@ -11,7 +11,7 @@
 
 Welcome. This wiki is the front door to Nakagawa Recomp: what it is, where it stands, and where to go next. The
 documents in the repository hold the details. If this wiki and a document disagree, the document wins. Last
-refreshed 2026-10-26.
+refreshed 2026-10-31.
 
 ## What it is
 
@@ -23,24 +23,26 @@ software, sound and graphics (SDL3 and Vulkan).
 The same approach is behind [Zelda 64: Recompiled](https://github.com/Zelda64Recomp/Zelda64Recomp) and
 [Unleashed Recompiled](https://github.com/hedge-dev/UnleashedRecomp). Nakagawa brings it to the PlayStation Portable.
 
-**You bring your own game.** Use a disc image of a game you own: Nakagawa reads it on your PC, decrypting its code
-there the way PPSSPP does, and never downloads games. The project ships no games, firmware or system fonts and never
-touches PSP firmware.
+**You bring your own game.** Use a disc image of a game you own: an uncompressed `.iso`, a compressed `.cso`, `.zso`
+or `.chd`, or a PSN release of a UMD game (`EBOOT.PBP`). Nakagawa reads it on your PC, decrypting its code there
+with built-in game key tables the way PPSSPP does, and never downloads games. The project ships no games, firmware
+or system fonts and never touches PSP firmware.
 
 ## Where it stands today
 
 - **The first preview, v0.0.1, is out** for Windows 11: [download it from the release page](https://github.com/Jstar269/nakagawa-recomp/releases/tag/v0.0.1). It is early,
   so read its [release notes](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/RELEASE_NOTES_v0.0.1.md) first; [Getting Started](Getting-Started) walks you through it.
 - **One game is far along.** *Hot Shots Tennis: Get a Grip* is the game the project is built around. On the
-  maintainer's own copy it plays full matches and Story Mode, and the player rates it *Playable*, though not yet at
-  full speed: sound drops out ([#1296](https://github.com/Jstar269/nakagawa-recomp/issues/1296)) and movies show black
-  ([#1049](https://github.com/Jstar269/nakagawa-recomp/issues/1049)). Setting it up takes your own disc image
-  and a title manifest that the project does not publish, so most people can't run it yet.
-- **A second game plays a stage.** PAC-MAN Championship Edition reaches its menu and plays a stage through general
-  fixes, with no game-specific code. Next is a full play, save, close and resume
+  maintainer's own copy it plays full matches and Story Mode, and the player rates it *Playable* at the game's
+  native 30 frames per second on reference hardware. Sound effects can drop out while loading
+  ([#1296](https://github.com/Jstar269/nakagawa-recomp/issues/1296)) and movies show black
+  ([#1049](https://github.com/Jstar269/nakagawa-recomp/issues/1049)). It needs your own disc image; the title
+  manifest ships with the project.
+- **A second game plays a stage.** PAC-MAN Championship Edition reaches its menu, plays a stage, and saves, closes
+  and resumes cleanly through general fixes with no game-specific code
   ([#1126](https://github.com/Jstar269/nakagawa-recomp/issues/1126)).
 - **Every other game is unknown.** It imports as Experimental or Untested, and the player names what is missing.
-- **Windows 11 x64 only**, for now. Linux, macOS and Android are planned.
+- **Windows 11 x64 only**, for now. Linux, macOS and Android are in progress or planned.
 - **It tells you what it can't do.** When something isn't supported, the player stops and names the missing piece
   in a plain message. It never pretends something worked.
 
