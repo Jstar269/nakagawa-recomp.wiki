@@ -70,6 +70,10 @@ and what has been measured on hardware so far in
   including high-refresh display pacing ([#328](https://github.com/Jstar269/nakagawa-recomp/issues/328)),
   RetroAchievements ([#1316](https://github.com/Jstar269/nakagawa-recomp/issues/1316)) and path-traced RTX Remix
   presentation ([#1330](https://github.com/Jstar269/nakagawa-recomp/issues/1330)).
+- **Mouse aiming and second-stick camera**: for games built around the PSP's one analog nub, the second stick and
+  the mouse can drive the camera and aiming. Every game gets mappings to buttons and the nub, and selected games get
+  opt-in packages that feed the game's own camera directly
+  ([#1791](https://github.com/Jstar269/nakagawa-recomp/issues/1791)).
 
 The project does not intend to bundle games, firmware, keys or fonts, to download game data, or to help anyone get
 games they don't own.
