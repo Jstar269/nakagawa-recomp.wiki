@@ -4,7 +4,7 @@ Where the project is heading, in plain words. No dates are promised. The live pr
 [open issues](https://github.com/Jstar269/nakagawa-recomp/issues) and the
 [milestones](https://github.com/Jstar269/nakagawa-recomp/milestones); the twelve-month plan is in
 [PROJECT_MODEL.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/PROJECT_MODEL.md#roadmap-next-12-months).
-Last refreshed 2026-10-26.
+Last refreshed 2026-10-31.
 
 ## Out now: the first preview, v0.0.1
 
@@ -20,16 +20,15 @@ and signing is tracked in [#1284](https://github.com/Jstar269/nakagawa-recomp/is
 This work is already under way alongside the release. It turns "it runs" into "it plays well":
 
 - **Speed and sound** ([#1296](https://github.com/Jstar269/nakagawa-recomp/issues/1296)): Hot Shots Tennis at its
-  own 30 frames per second, with no sound effects dropping out, and loads about as fast as on a PSP.
-- **Saves you can trust** ([#1387](https://github.com/Jstar269/nakagawa-recomp/issues/1387)): atomic writes, no
-  silent truncation on load, and consistent free-space answers.
-- **Movies and audio** ([#279](https://github.com/Jstar269/nakagawa-recomp/issues/279)): prove that cutscene video
-  and sound stay in step, and fix audio streams that are refused today
+  own 30 frames per second, with no sound effects dropping out during loading.
+- **Movies and audio** ([#279](https://github.com/Jstar269/nakagawa-recomp/issues/279)): fix cutscene video frames
+  passing through VRAM mirrors showing black ([#1049](https://github.com/Jstar269/nakagawa-recomp/issues/1049)),
+  prove that cutscene video and sound stay in step, and fix audio streams that are refused today
   ([#1291](https://github.com/Jstar269/nakagawa-recomp/issues/1291),
   [#1096](https://github.com/Jstar269/nakagawa-recomp/issues/1096)).
-- **A second game, end to end** ([#1126](https://github.com/Jstar269/nakagawa-recomp/issues/1126)): import,
-  recompile, play a documented scenario, save, close and resume, with no game-specific code. PAC-MAN Championship
-  Edition is the starting point.
+- **A second game, end to end** ([#1126](https://github.com/Jstar269/nakagawa-recomp/issues/1126)): PAC-MAN
+  Championship Edition reached its menu, stage play, autosave, close and resume without game-specific code.
+  Full-game progression across all modes is next.
 - **An in-game pause menu** ([#1159](https://github.com/Jstar269/nakagawa-recomp/issues/1159)): the pause itself
   works; its screens are next.
 
@@ -66,19 +65,31 @@ and what has been measured on hardware so far in
 - **More platforms**: Linux ([#306](https://github.com/Jstar269/nakagawa-recomp/issues/306)), macOS
   ([#329](https://github.com/Jstar269/nakagawa-recomp/issues/329)) and Android
   ([#360](https://github.com/Jstar269/nakagawa-recomp/issues/360)).
-- **Optional extras, off by default**: an opt-in online mode for things like an update check (a design, nothing
-  built: [ONLINE_FEATURES.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/ONLINE_FEATURES.md)),
+- **Ace Mode enhancements**: isolated, opt-in capabilities layered strictly above the authentic baseline without
+  mutating guest game logic ([ENHANCEMENT_CONTRACT.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/ENHANCEMENT_CONTRACT.md)),
+  including high-refresh display pacing ([#328](https://github.com/Jstar269/nakagawa-recomp/issues/328)),
   RetroAchievements ([#1316](https://github.com/Jstar269/nakagawa-recomp/issues/1316)) and path-traced RTX Remix
   presentation ([#1330](https://github.com/Jstar269/nakagawa-recomp/issues/1330)).
 
 The project does not intend to bundle games, firmware, keys or fonts, to download game data, or to help anyone get
 games they don't own.
 
-## Recently landed (2026-10-27)
+## Recently landed (2026-10-27 to 2026-10-31)
 
-- **Encrypted discs**: the player decrypts your own UMD disc image on your PC with the public game key tables
-  PPSSPP ships; firmware is never touched, and PlayStation Store downloads come later
-  ([#1494](https://github.com/Jstar269/nakagawa-recomp/pull/1494)). This reverses the earlier removal noted below.
+- **Encrypted discs and PSN packages**: the player decrypts your own UMD disc image on your PC with built-in game key
+  tables ([#1494](https://github.com/Jstar269/nakagawa-recomp/pull/1494)), and imports PSN releases of UMD games
+  (`NPUMDIMG` `EBOOT.PBP`, [#1535](https://github.com/Jstar269/nakagawa-recomp/pull/1535)). Firmware is never touched.
+- **Full PSP font import**: all 18 PSP font slots (Japanese, Korean and 16 Latin indices) can be imported directly
+  from a connected PSP or font folder ([#1536](https://github.com/Jstar269/nakagawa-recomp/pull/1536)).
+- **Keyboard rebinding**: keyboard keys can be rebound in Controller Settings alongside gamepads
+  ([#1467](https://github.com/Jstar269/nakagawa-recomp/pull/1467)).
+- **Atomic saves**: saves stage writes in temporary files before publishing so a failure never destroys earlier data,
+  and oversized loads are safely refused ([#1445](https://github.com/Jstar269/nakagawa-recomp/pull/1445),
+  [#1387](https://github.com/Jstar269/nakagawa-recomp/issues/1387)).
+- **Check for updates**: built into Settings > Updates, querying GitHub's Releases API anonymously, with an opt-in
+  check at start and signature verification ([#1546](https://github.com/Jstar269/nakagawa-recomp/pull/1546)).
+- **Contributor sign-offs made optional**: DCO 1.1 sign-off is optional for human contributors, with right-to-submit
+  confirmed in the PR template ([#1763](https://github.com/Jstar269/nakagawa-recomp/pull/1763)).
 
 ## Recently landed (2026-10-19 to 2026-10-26)
 
@@ -114,9 +125,8 @@ A selection of what reached `main` in that week, for players:
 - **Media**: a portable H.264 video decoder built from a pinned FFmpeg subset
   ([#1263](https://github.com/Jstar269/nakagawa-recomp/pull/1263)) and MP3 playback
   ([#1264](https://github.com/Jstar269/nakagawa-recomp/pull/1264)).
-- **Your files stay yours**: offline by default is now a written, tested rule
-  ([#1175](https://github.com/Jstar269/nakagawa-recomp/pull/1175)), and built-in decryption was removed: Nakagawa does
-  not decrypt games ([#1187](https://github.com/Jstar269/nakagawa-recomp/pull/1187)).
+- **Your files stay yours**: offline by default is a written, tested rule
+  ([#1175](https://github.com/Jstar269/nakagawa-recomp/pull/1175)).
 - **Release groundwork**: build provenance for the v0.0.1 binaries
   ([#1094](https://github.com/Jstar269/nakagawa-recomp/pull/1094)), a checksum and SmartScreen guidance
   ([#1325](https://github.com/Jstar269/nakagawa-recomp/pull/1325)), and an accessibility statement with a
