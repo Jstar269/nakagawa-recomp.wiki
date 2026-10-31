@@ -27,9 +27,10 @@ decides whether a change can land, so read it once before your first pull reques
    changed, and paste the commands and results into the pull request.
 5. If you changed files that already have public entries, run `python tools/contrib_refresh.py` and commit what it
    stages. A new file is admitted by a maintainer; say so in the pull request.
-6. Sign off every commit with `git commit -s`
+6. Confirm in the pull request template that you wrote the change or have the right to submit it under
+   GPL-3.0-or-later. A DCO 1.1 sign-off (`git commit -s`, which adds `Signed-off-by:`) is welcome but optional
    ([DCO policy](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/DCO_POLICY.md)). Only the person who wrote
-   the change may sign it off.
+   the change may add a sign-off.
 7. Open the pull request (a draft is fine) and fill in the template.
 
 > [!CAUTION]
@@ -44,7 +45,8 @@ may use AI tools too, under the same rules:
 - **AI output is untrusted until a person checks it.** You must understand and verify every line you submit, and it
   passes the same automatic checks as any other change ([CI.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/CI.md)).
 - **Say when AI helped.** Add one `Assisted-by: <tool> (<model>)` line per tool to each commit it helped with (not
-  `Co-Authored-By:`), and mention it in the pull request. The `Signed-off-by:` line stays yours, as the human author.
+  `Co-Authored-By:`), and mention it in the pull request. An optional `Signed-off-by:` line stays yours, as the human author;
+  agents never add one.
 - **Keep private things out of AI services.** Never send game or firmware files, decrypted modules, extracted
   assets, traces, memory dumps, keys or credentials to an AI service. Share the smallest sanitised excerpt instead.
 - **Claim only what the tests prove.** A summary must describe what the exact change and its tests show, nothing
