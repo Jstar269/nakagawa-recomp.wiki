@@ -64,8 +64,8 @@ v0.0.1 zip bundles the build tools, so a first build needs no download
 ### Where are my saves?
 
 On your PC, one folder per game. On Windows that is normally `%LOCALAPPDATA%\Nakagawa\saves\<DISC_ID>`. The game's
-page in the player has an **Open save folder** button, and Settings shows the saves folder. Saves use atomic staged
-writes so a failed save never destroys earlier data. Saves are ordinary files: back them up like any others.
+page in the player has an **Open save folder** button, and Settings shows the saves folder. A save is written to
+temporary files first and then put in place, which protects the existing save if writing fails. Saves are ordinary files: back them up like any others.
 
 **Remove from library** keeps a game's saves unless you tick the box to delete them too. Removing the downloaded
 build tools never touches your games, saves or built packages.

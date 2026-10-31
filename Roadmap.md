@@ -65,7 +65,7 @@ and what has been measured on hardware so far in
 - **More platforms**: Linux ([#306](https://github.com/Jstar269/nakagawa-recomp/issues/306)), macOS
   ([#329](https://github.com/Jstar269/nakagawa-recomp/issues/329)) and Android
   ([#360](https://github.com/Jstar269/nakagawa-recomp/issues/360)).
-- **Ace Mode enhancements**: isolated, opt-in capabilities layered strictly above the authentic baseline without
+- **Enhancements**: isolated, opt-in capabilities layered strictly above the authentic baseline without
   mutating guest game logic ([ENHANCEMENT_CONTRACT.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/ENHANCEMENT_CONTRACT.md)),
   including high-refresh display pacing ([#328](https://github.com/Jstar269/nakagawa-recomp/issues/328)),
   RetroAchievements ([#1316](https://github.com/Jstar269/nakagawa-recomp/issues/1316)) and path-traced RTX Remix
@@ -83,8 +83,8 @@ games they don't own.
   from a connected PSP or font folder ([#1536](https://github.com/Jstar269/nakagawa-recomp/pull/1536)).
 - **Keyboard rebinding**: keyboard keys can be rebound in Controller Settings alongside gamepads
   ([#1467](https://github.com/Jstar269/nakagawa-recomp/pull/1467)).
-- **Atomic saves**: saves stage writes in temporary files before publishing so a failure never destroys earlier data,
-  and oversized loads are safely refused ([#1445](https://github.com/Jstar269/nakagawa-recomp/pull/1445),
+- **Safer saves**: a save is written to temporary files first and then put in place, which protects the existing
+  save if writing fails, and oversized loads are refused ([#1445](https://github.com/Jstar269/nakagawa-recomp/pull/1445),
   [#1387](https://github.com/Jstar269/nakagawa-recomp/issues/1387)).
 - **Check for updates**: built into Settings > Updates, querying GitHub's Releases API anonymously, with an opt-in
   check at start and signature verification ([#1546](https://github.com/Jstar269/nakagawa-recomp/pull/1546)).

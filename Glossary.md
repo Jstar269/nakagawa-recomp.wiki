@@ -25,12 +25,6 @@ term has a document of its own, the entry links to it.
   project's long-term direction ([Roadmap](Roadmap#the-long-term-goal-faithful-low-level-emulation),
   [LLE_FIDELITY_ARCHITECTURE.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/LLE_FIDELITY_ARCHITECTURE.md)).
 
-- **Ace Mode**: The project's isolated, opt-in host enhancement mode
-  ([ENHANCEMENT_CONTRACT.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/ENHANCEMENT_CONTRACT.md)).
-  Layered strictly above the authentic baseline without mutating guest execution flow, for capabilities such as
-  high-refresh display pacing ([#328](https://github.com/Jstar269/nakagawa-recomp/issues/328)) or asset replacement.
-  Never called "Boost Mode".
-
 - **Fail closed, named boundary**: When something is unsupported, missing or not implemented, the software stops at
   that point and names it, instead of pretending it worked. A message such as `ENCRYPTED_EXECUTABLE` is a named
   boundary.
