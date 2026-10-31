@@ -25,6 +25,12 @@ term has a document of its own, the entry links to it.
   project's long-term direction ([Roadmap](Roadmap#the-long-term-goal-faithful-low-level-emulation),
   [LLE_FIDELITY_ARCHITECTURE.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/LLE_FIDELITY_ARCHITECTURE.md)).
 
+- **Ace Mode**: The project's isolated, opt-in host enhancement mode
+  ([ENHANCEMENT_CONTRACT.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/ENHANCEMENT_CONTRACT.md)).
+  Layered strictly above the authentic baseline without mutating guest execution flow, for capabilities such as
+  high-refresh display pacing ([#328](https://github.com/Jstar269/nakagawa-recomp/issues/328)) or asset replacement.
+  Never called "Boost Mode".
+
 - **Fail closed, named boundary**: When something is unsupported, missing or not implemented, the software stops at
   that point and names it, instead of pretending it worked. A message such as `ENCRYPTED_EXECUTABLE` is a named
   boundary.
@@ -64,7 +70,7 @@ term has a document of its own, the entry links to it.
   after it.
 
 - **ISO**: A disc image: one file holding a copy of a whole disc. Nakagawa reads uncompressed standard `.iso` images
-  of games you own.
+  of games you own, as well as compressed `.cso`, `.zso` or `.chd` images, and PSN UMD packages (`EBOOT.PBP`).
 
 - **Memory Stick, `ms0:`**: The PSP's storage card, where games keep their saves. Nakagawa maps it to a folder on your
   PC ([where saves live](FAQ#where-are-my-saves)).
@@ -89,6 +95,10 @@ term has a document of its own, the entry links to it.
 - **Showcase demos**: Two small PSP programs the project wrote itself, a 3D scene and a Breakout game, which run
   without any game files ([SHOWCASE.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/SHOWCASE.md)).
 
+- **Check for updates**: An opt-in feature in Settings > Updates. Queries GitHub's public Releases API anonymously,
+  verifies cryptographic signatures and SHA-256 digests, and never overwrites files without confirmation
+  ([ONLINE_FEATURES.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/ONLINE_FEATURES.md)).
+
 - **Tier, status word**: The player shows a tier on each game's page, from *Perfect* to *Won't boot*; the
   documentation uses status words such as *Partially works*. [Compatibility](Compatibility#how-to-read-a-status)
   explains both.
@@ -98,7 +108,7 @@ term has a document of its own, the entry links to it.
   compatibility is unknown.
 
 - **Title manifest**: A small file describing one game for the recompiler: its disc ID, executable, modules and data
-  folders. The project's own test programs have public manifests; manifests for retail games stay on your PC.
+  folders. The project's own test programs and Hot Shots Tennis have public manifests; user manifests stay on your PC.
 
 - **SDL3, Vulkan**: SDL3 is the library the player and runtime use for the window, controllers and sound. Vulkan is
   the graphics interface they draw with.
@@ -111,5 +121,6 @@ term has a document of its own, the entry links to it.
 - **Assisted-by**: A line at the end of a commit message that names the AI tool that helped make it
   ([Contributing](Contributing#ai-assisted-development)).
 
-- **Signed-off-by, DCO**: A line added by `git commit -s`, in which the human author certifies the Developer
-  Certificate of Origin ([DCO_POLICY.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/DCO_POLICY.md)).
+- **Signed-off-by, DCO**: An optional line added by `git commit -s`, in which the human author certifies the
+  Developer Certificate of Origin ([DCO_POLICY.md](https://github.com/Jstar269/nakagawa-recomp/blob/main/docs/DCO_POLICY.md)).
+  Contributors confirm their right to submit under GPL-3.0-or-later in the pull request template.
